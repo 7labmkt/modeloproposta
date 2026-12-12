@@ -3,536 +3,264 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>Proposta Comercial — Sevenlab</title>
 <meta name="data-envio" content="{{DATA_ENVIO_ISO}}">
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/brand/greentag_sevenlab_logo.png">
+<link rel="icon" type="image/webp" href="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/brand/winetag_sevenlab_logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@1,300;1,400&family=Inter:wght@400;500;600;700&display=swap">
+<script>document.documentElement.classList.add('js');</script>
 <style>
-  @font-face { font-family:'PPEditorialNew'; src:url('https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/fonts/PPEditorialNew-Regular-BF644b21db6a01b.otf') format('opentype'); font-weight:400; font-style:normal; font-display:swap; }
-  @font-face { font-family:'PPEditorialNew'; src:url('https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/fonts/PPEditorialNew-Italic-BF644b21db8e64f.otf') format('opentype'); font-weight:400; font-style:italic; font-display:swap; }
-  @font-face { font-family:'PPEditorialNew'; src:url('https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/fonts/PPEditorialNew-Ultrabold-BF644b21db93ef4.otf') format('opentype'); font-weight:700; font-style:normal; font-display:swap; }
-  @font-face { font-family:'PPEditorialNew'; src:url('https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/fonts/PPEditorialNew-UltraboldItalic-BF644b21db8e650.otf') format('opentype'); font-weight:700; font-style:italic; font-display:swap; }
-  @font-face { font-family:'PPEditorialNew'; src:url('https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/fonts/PPEditorialNew-Ultralight-BF644b21db8e651.otf') format('opentype'); font-weight:200; font-style:normal; font-display:swap; }
-  @font-face { font-family:'PPEditorialNew'; src:url('https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/fonts/PPEditorialNew-UltralightItalic-BF644b21db963c6.otf') format('opentype'); font-weight:200; font-style:italic; font-display:swap; }
-  @font-face { font-family:'Satoshi'; src:url('https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/fonts/Satoshi-Variable.ttf') format('truetype'); font-weight:100 900; font-style:normal; font-display:swap; }
-  @font-face { font-family:'Satoshi'; src:url('https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/fonts/Satoshi-Light.otf') format('opentype'); font-weight:300; font-style:normal; font-display:swap; }
-  @font-face { font-family:'Satoshi'; src:url('https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/fonts/Satoshi-Regular.otf') format('opentype'); font-weight:400; font-style:normal; font-display:swap; }
-  @font-face { font-family:'Satoshi'; src:url('https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/fonts/Satoshi-Medium.otf') format('opentype'); font-weight:500; font-style:normal; font-display:swap; }
-  @font-face { font-family:'Satoshi'; src:url('https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/fonts/Satoshi-Bold.otf') format('opentype'); font-weight:700; font-style:normal; font-display:swap; }
-
-  :root {
-    --bg:       #faf2e7;
-    --bg-block: #f2edd4;   /* bloco hero/cases/contato — um toque mais escuro, clean */
-    --bg-snow:  #fafaf5;   /* branco neve — só serviços extras */
-    --bg-card:  #f0eccc;
-    --wine:     #4d0011;
-    --wine-mid: #7a0019;
-    --dark:     #1c1c1c;
-    --mid:      #555;
-    --soft:     #999;
-    --border:   rgba(77,0,17,0.12);
-    --r:        15px;
-    --ff-head:  'PPEditorialNew','Georgia',serif;
-    --ff-body:  'Satoshi','Helvetica Neue',sans-serif;
-    --max:      1100px;
+  /* Valores do design system da Sevenlab (26/11/2026). */
+  :root{
+    --wine:#4C0013; --wine-active:#600B20; --wine-deep:#2E000B; --gold:#FDB436;
+    --bg:#F5F5F7; --card:#FFFFFF; --ink:#1D1D1F; --muted:#6E6E73; --apoio:#48484D;
+    --line:rgba(29,29,31,.1);
+    --sh:0 1px 2px rgba(29,29,31,.05), 0 14px 34px -10px rgba(29,29,31,.14);
+    --sh-lg:0 2px 4px rgba(29,29,31,.06), 0 30px 70px -18px rgba(29,29,31,.26);
+    --r:28px; --r-cta:42px; --r-field:14px;
+    --ease:cubic-bezier(.23,1,.32,1);
+    --max:1220px; --pad:clamp(18px,4.5vw,44px); --gap:clamp(80px,11vw,150px);
+  }
+  @supports (corner-shape:squircle){
+    :root{--r:52px;--r-cta:78px;--r-field:22px}
+    .card,.proposta-glass-card,.extras-box,.modal-box,.case-slide,.cta{corner-shape:squircle}
+    .form-input,.form-textarea,.form-select{corner-shape:squircle}
   }
 
-  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{background:var(--bg);color:var(--dark);font-family:var(--ff-body);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
-  img{display:block;max-width:100%;}
-  a{text-decoration:none;color:inherit;}
-  ::-webkit-scrollbar{width:3px;}
-  ::-webkit-scrollbar-track{background:var(--bg);}
-  ::-webkit-scrollbar-thumb{background:var(--wine);border-radius:2px;}
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{text-decoration:none;color:inherit}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--wine);outline-offset:3px;border-radius:8px}
+  ::selection{background:var(--wine);color:#fff}
 
-  /* ── NAVBAR ── */
-  #navbar{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:20px 56px;background:rgba(248,245,226,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:padding .3s ease,border-color .3s ease;}
-  #navbar.scrolled{padding:13px 56px;border-color:var(--border);}
-  .nav-logo img{height:28px;}
-  .nav-logo-fallback{font-family:var(--ff-head);font-size:20px;font-weight:700;color:var(--wine);display:none;}
-  .nav-links{display:flex;gap:36px;list-style:none;}
-  .nav-links a{font-family:var(--ff-body);font-size:11.5px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);position:relative;transition:color .2s;}
-  .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--wine);transition:width .3s ease;}
-  .nav-links a.active,.nav-links a:hover{color:var(--wine);}
-  .nav-links a.active::after,.nav-links a:hover::after{width:100%;}
-  .hamburger{display:none;flex-direction:column;gap:6px;cursor:pointer;background:none;border:none;padding:4px;}
-  .hamburger span{display:block;width:24px;height:1.5px;background:var(--dark);transition:all .3s;}
-  .mobile-menu{display:none;position:fixed;inset:0;background:var(--bg);z-index:199;flex-direction:column;align-items:center;justify-content:center;gap:44px;}
-  .mobile-menu.open{display:flex;}
-  .mobile-menu a{font-family:var(--ff-head);font-size:38px;font-weight:400;color:var(--dark);transition:color .2s;}
-  .mobile-menu a:hover{color:var(--wine);}
-  .mobile-close{position:absolute;top:24px;right:48px;font-size:28px;background:none;border:none;cursor:pointer;color:var(--dark);}
+  h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1.04;text-wrap:balance}
+  h1{font-size:clamp(2.6rem,7vw,5.8rem)}
+  h2{font-size:clamp(2.1rem,5.4vw,4.2rem)}
+  h3{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em;line-height:1.15}
+  .ser{font-family:'Merriweather',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.03em;color:var(--wine)}
+  .lede{font-size:clamp(1.02rem,1.5vw,1.2rem);color:var(--muted);max-width:52ch;text-wrap:pretty}
+  .inner{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+  .secao{padding-top:var(--gap)}
+  .cab{margin-bottom:clamp(32px,5vw,56px)}
+  .cab .lede{margin-top:16px}
+  .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:clamp(28px,4vw,48px)}
+  .pular{position:absolute;left:12px;top:-100px;z-index:600;background:var(--wine);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600}
+  .pular:focus{top:12px}
 
-  /* ── REVEAL ── */
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease;}
-  .reveal.visible{opacity:1;transform:translateY(0);}
-  .reveal.d1{transition-delay:.1s;} .reveal.d2{transition-delay:.22s;} .reveal.d3{transition-delay:.34s;}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+  /* ── NAVBAR (vidro do design system) ── */
+  .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:200;width:min(calc(100% - 28px),1020px);height:60px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 8px 0 24px}
+  .glass{isolation:isolate;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);
+    box-shadow:inset 1px 0 .5px rgba(30,30,24,.2),inset -1px 0 .5px rgba(30,30,24,.2),inset 0 0 14px rgba(255,255,255,.25),0 0 0 .5px rgba(30,30,24,.1),0 16px 34px -14px rgba(10,16,32,.4)}
+  .marca{display:flex;align-items:center;min-height:44px}
+  .marca img{height:26px;width:auto}
+  .links{display:none;gap:2px;list-style:none}
+  .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:.875rem;font-weight:500;border-radius:999px}
+  .links a.active{color:var(--wine);background:rgba(76,0,19,.08)}
+  .go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--wine);color:#fff;font-weight:600;font-size:.875rem;transition:transform 160ms var(--ease)}
+  .go:active{transform:scale(.97)}
+  .nav-dir{display:flex;align-items:center;gap:4px}
+  .hamburger{display:flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%}
+  .nav .go{display:none}
+  @media(min-width:520px){.nav .go{display:inline-flex}}
+  @media(min-width:900px){.links{display:flex}.hamburger{display:none}}
+  .mobile-menu{display:none;position:fixed;inset:0;background:var(--bg);z-index:300;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{display:flex;align-items:center;min-height:52px;font-size:2rem;font-weight:600;letter-spacing:-.03em}
+  .mobile-close{position:absolute;top:18px;right:18px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--card);box-shadow:var(--sh)}
 
-  /* ── SHARED ── */
-  .section-pad{padding:130px 56px 100px;}
-  .inner{max-width:var(--max);margin:0 auto;}
-  .label{display:inline-block;font-family:var(--ff-body);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);margin-bottom:18px;}
-  .body-text{font-family:var(--ff-body);font-size:16px;line-height:1.85;color:var(--mid);}
-  hr.divider{border:none;border-top:1px solid var(--border);margin:48px 0;}
+  /* ── ENTRADA (só com JavaScript; sem ele, tudo aparece) ── */
+  .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .reveal.visible{opacity:1;transform:none}
+  .js .reveal.d1{transition-delay:.09s}.js .reveal.d2{transition-delay:.18s}
 
-  /* ══ 1 — HERO ══ */
-  #inicio{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 56px;}
-  .hero-block{
-    background:var(--bg-block);
-    border-radius:var(--r);
-    padding:72px 64px;
-    max-width:var(--max);
-    margin:0 auto;
-    width:100%;
-    display:grid;
-    grid-template-columns:1fr auto;
-    gap:48px 60px;
-    align-items:start;
+  /* ── 1 · INÍCIO ── */
+  #inicio{padding-top:clamp(128px,18vh,190px)}
+  .hero{display:grid;gap:36px}
+  .hero h1{margin-bottom:24px}
+  .hero-para{padding:28px}
+  .hero-rotulo{font-size:.875rem;color:var(--muted);margin-bottom:6px}
+  .hero-client{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:600;letter-spacing:-.03em;line-height:1.15;color:var(--wine);overflow-wrap:anywhere}
+  .hero-meta{font-size:.95rem;color:var(--muted);margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+  @media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) 340px;align-items:end;gap:56px}}
+
+  /* ── 2 · SOBRE ── */
+  .duas{display:grid;gap:16px}
+  .duas p{color:var(--apoio)}
+  .duas h2{margin-bottom:20px}
+  .duas h3{margin-bottom:16px;color:var(--ink)}
+  .quote{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+  .quote p{font-family:'Merriweather',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.45;color:var(--wine)}
+  @media(min-width:900px){.duas{grid-template-columns:1fr 1fr}}
+
+  /* ── 3 · CASES ── */
+  .cases-track-outer{overflow:hidden;border-radius:var(--r)}
+  .cases-track{display:flex;gap:16px;width:max-content;will-change:transform}
+  .case-slide{flex-shrink:0;width:clamp(180px,28vw,280px);aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--card)}
+  .case-slide img{width:100%;height:100%;object-fit:cover}
+  .cases-arrows{display:flex;gap:10px;margin-top:20px;justify-content:flex-end}
+  .case-arrow{width:48px;height:48px;border-radius:50%;background:var(--card);box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;transition:transform 160ms var(--ease)}
+  .case-arrow:active{transform:scale(.94)}
+
+  /* ── 4 · CLIENTES ── */
+  .clients-rail{overflow:hidden;padding:12px 0}
+  .clients-track{display:flex;gap:48px;width:max-content;animation:marquee 32s linear infinite;align-items:center}
+  .clients-track:hover{animation-play-state:paused}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 24px))}}
+  .client-logo{width:120px;height:120px;object-fit:contain;flex-shrink:0;filter:grayscale(1);opacity:.6}
+
+  /* ── 5 · PROPOSTA ── */
+  #proposta{position:relative;padding-top:var(--gap)}
+  .proposta-subtitle-line{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:500;letter-spacing:-.01em;line-height:1.35;text-align:center;color:var(--muted);padding:0 var(--pad)}
+  .proposta-bg-title{font-family:'Merriweather',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(4.4rem,20vw,18rem);line-height:1.15;letter-spacing:-.05em;color:var(--wine);text-align:center;white-space:nowrap;padding-right:.06em;pointer-events:none;user-select:none}
+  .proposta-cards-grid{position:relative;z-index:2;margin:0 auto;margin-top:calc(clamp(4.4rem,20vw,18rem) * -.38);display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:calc(560px + 2 * var(--pad));padding:0 var(--pad)}
+  @media(min-width:860px){
+    .proposta-cards-grid.c2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:calc(940px + 2 * var(--pad))}
   }
-  .hero-left{ display:flex; flex-direction:column; gap:28px; }
-  .hero-title{font-family:var(--ff-head);font-size:clamp(48px,6.5vw,88px);font-weight:700;line-height:1.0;color:var(--dark);opacity:0;animation:fadeUp 1s ease forwards .15s;}
-  .hero-solucao{font-family:var(--ff-body);font-size:16px;line-height:1.85;color:var(--mid);max-width:560px;opacity:0;animation:fadeUp .9s ease forwards .35s;}
-  .hero-right{display:flex;flex-direction:column;align-items:flex-end;gap:20px;min-width:180px;padding-top:8px;}
-  .hero-divider{width:100%;height:1px;background:var(--border);opacity:0;animation:fadeUp .6s ease forwards .55s;}
-  .hero-client{font-family:var(--ff-head);font-size:clamp(18px,2.5vw,30px);font-weight:700;color:var(--wine);text-align:right;opacity:0;animation:fadeUp .8s ease forwards .65s;}
-  .hero-meta{font-family:var(--ff-body);font-size:13px;color:var(--soft);letter-spacing:.05em;text-align:right;opacity:0;animation:fadeUp .8s ease forwards .8s;}
-
-  /* ══ 1.5 — SOLUÇÃO ══ */
-  .solucao-block{
-    background: #f3edd6;
-    border-radius: var(--r);
-    padding: 56px 64px;
-    max-width: var(--max);
-    margin: 0 auto 0;
-  }
-  .solucao-label{
-    font-family: var(--ff-head);
-    font-size: clamp(28px, 4vw, 44px);
-    font-weight: 700;
-    font-style: italic;
-    color: var(--wine);
-    margin-bottom: 20px;
-    line-height: 1;
-  }
-  .solucao-text{
-    font-family: var(--ff-body);
-    font-size: 16px;
-    line-height: 1.85;
-    color: var(--mid);
-    max-width: 680px;
-  }
-  @media(max-width:900px){
-    #solucao{ padding: 0 24px; }
-    .solucao-block{ padding: 40px 32px; }
-  }
-
-  /* ══ 2 — SOBRE NÓS ══ */
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
-  .sobre-hello{font-family:var(--ff-head);font-size:clamp(52px,8vw,90px);font-weight:700;font-style:italic;color:var(--wine);line-height:1;margin-bottom:8px;}
-  .sobre-subtitle{font-family:var(--ff-head);font-size:clamp(20px,2.5vw,28px);font-weight:400;color:var(--dark);margin-bottom:28px;line-height:1.25;}
-  .como-fazemos-title{font-family:var(--ff-head);font-size:clamp(28px,4vw,44px);font-weight:400;line-height:1.1;color:var(--dark);margin-bottom:20px;}
-  .quote-block{border-left:2px solid var(--wine);padding:20px 24px;margin-top:28px;background:var(--bg-snow);border-radius:0 var(--r) var(--r) 0;}
-  .quote-block p{font-family:var(--ff-head);font-style:italic;font-size:18px;line-height:1.65;color:var(--dark);}
-
-  /* ══ 3 — CASES ══ */
-  #cases{padding:0 0 100px;}
-  .cases-outer{background:var(--bg-block);border-radius:var(--r);padding:72px 64px;max-width:var(--max);margin:0 auto;}
-  .cases-header{margin-bottom:40px;}
-  .cases-carousel-wrapper{position:relative;}
-  .cases-track-outer{overflow:hidden;border-radius:var(--r);}
-  .cases-track{
-    display:flex;
-    gap:16px;
-    width:max-content;
-    animation:casesScroll 40s linear infinite;
-  }
-  .cases-track:hover{animation-play-state:paused;}
-  @keyframes casesScroll{
-    from{transform:translateX(0);}
-    to{transform:translateX(-50%);}
-  }
-  .case-slide{
-    flex-shrink:0;
-    width:260px;
-    aspect-ratio:3/4;
-    border-radius:var(--r);
-    overflow:hidden;
-    background:var(--bg-card);
-  }
-  .case-slide img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;}
-  .case-slide:hover img{transform:scale(1.04);}
-
-  /* setas */
-  .cases-arrows{display:flex;gap:10px;margin-top:24px;justify-content:flex-end;}
-  .case-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--dark);transition:all .2s;font-family:var(--ff-body);}
-  .case-arrow:hover{background:var(--wine);color:var(--bg);border-color:var(--wine);}
-
-  /* ══ 4 — CLIENTES ══ */
-  #clientes{padding-left:0;padding-right:0;}
-  #clientes .inner{padding:0 56px;}
-  .clients-rail{overflow:hidden;padding:48px 0;position:relative;margin-top:20px;}
-  .clients-rail::before,.clients-rail::after{content:'';position:absolute;top:0;bottom:0;width:140px;z-index:2;pointer-events:none;}
-  .clients-rail::before{left:0;background:linear-gradient(to right,var(--bg) 30%,transparent);}
-  .clients-rail::after{right:0;background:linear-gradient(to left,var(--bg) 30%,transparent);}
-  .clients-track{display:flex;gap:80px;width:max-content;animation:marquee 28s linear infinite;align-items:center;}
-  .clients-track:hover{animation-play-state:paused;}
-  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-  .client-logo{height:100px;width:auto;object-fit:contain;flex-shrink:0;filter:grayscale(1) opacity(.45);transition:filter .35s ease;}
-  .client-logo:hover{filter:grayscale(0) opacity(1);}
-
-  /* ══ 5 — PROPOSTA ══ */
-  #proposta{
-    padding: 100px 56px 120px;
-    position: relative;
-    overflow: clip;
-    background: #f3edd6;
+  @media(min-width:1020px){
+    .proposta-cards-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:var(--max);gap:18px}
   }
 
-  /* título gigante que fica atrás dos cards */
-  .proposta-bg-title{
-    position: absolute;
-    top: 90px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: var(--ff-head);
-    font-size: clamp(120px, 18vw, 220px);
-    font-weight: 700;
-    color: #c8bf98;
-    white-space: nowrap;
-    letter-spacing: -.04em;
-    line-height: 1;
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-  }
+  /* cartão de vidro sobre a palavra */
+  .proposta-glass-card{position:relative;display:flex;flex-direction:column;border-radius:var(--r);padding:clamp(28px,2.8vw,40px);
+    background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+    box-shadow:inset 1px 0 .5px rgba(30,30,24,.16),inset -1px 0 .5px rgba(30,30,24,.16),inset 0 1px .5px rgba(255,255,255,.95),inset 0 -1px .5px rgba(255,255,255,.75),inset 0 0 18px rgba(255,255,255,.3),0 0 0 .5px rgba(30,30,24,.1),var(--sh-lg);
+    transition:transform 190ms var(--ease)}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.proposta-glass-card{background:rgba(255,255,255,.95)}}
+  @media(prefers-reduced-transparency:reduce){.proposta-glass-card,.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}}
+  @media(hover:hover) and (pointer:fine){.proposta-glass-card:hover{transform:translateY(-4px)}}
+  .proposta-glass-card.recomendado{box-shadow:0 0 0 2px var(--wine),inset 0 1px .5px rgba(255,255,255,.95),var(--sh-lg)}
+  .badge-rec{position:absolute;top:-14px;left:50%;transform:translateX(-50%);min-height:28px;display:flex;align-items:center;font-size:.8rem;font-weight:600;color:#fff;background:var(--wine);padding:0 16px;border-radius:999px;white-space:nowrap}
+  .glass-plan-label{font-size:.875rem;font-weight:500;color:var(--apoio);margin-bottom:4px}
+  .glass-plan-name{font-size:clamp(1.6rem,2.6vw,2.1rem);letter-spacing:-.035em;line-height:1.1;margin-bottom:10px;overflow-wrap:anywhere}
+  .glass-plan-desc{font-size:.95rem;color:var(--apoio);overflow-wrap:anywhere}
+  .glass-divider{border:0;border-top:1px solid var(--line);margin:22px 0}
+  .glass-escopo-title{font-size:.875rem;font-weight:600;margin-bottom:14px}
+  .glass-escopo-list{list-style:none;display:flex;flex-direction:column;gap:11px;flex:1}
+  .glass-escopo-list li{display:flex;align-items:flex-start;gap:10px;font-size:.93rem;line-height:1.45;overflow-wrap:anywhere}
+  .glass-check{flex-shrink:0;width:19px;height:19px;border-radius:50%;background:var(--wine);display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .glass-check svg{width:11px;height:11px}
+  .glass-check svg path{stroke:#fff}
+  .glass-preco-block{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+  .glass-preco-label{font-size:.875rem;color:var(--apoio);margin-bottom:6px}
+  .glass-preco-valor{font-size:clamp(2.2rem,3.6vw,2.9rem);font-weight:600;letter-spacing:-.045em;line-height:1.05}
+  .glass-preco-valor span{font-size:1rem;font-weight:500;letter-spacing:0;color:var(--apoio)}
+  .glass-preco-obs{font-size:.85rem;color:var(--apoio);margin-top:8px;overflow-wrap:anywhere}
+  .btn-contrato{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:22px;padding:0 24px;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--wine);color:var(--wine);font-weight:600;transition:transform 160ms var(--ease)}
+  .recomendado .btn-contrato,.c1 .btn-contrato{background:var(--wine);color:#fff}
+  .btn-contrato:active{transform:scale(.97)}
 
-  /* subtítulo — aparece acima do título gigante no fluxo visual */
-  .proposta-subtitle-line{
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    padding-top: 16px;
-    margin-bottom: 116px;
-  }
-  .proposta-subtitle-line p{
-    font-family: var(--ff-body);
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: rgba(28,28,28,0.4);
-  }
+  .extras-box{position:relative;z-index:2;background:var(--card);box-shadow:var(--sh);border-radius:var(--r);padding:clamp(28px,4vw,40px);margin:20px auto 0;width:calc(100% - 2 * var(--pad));max-width:760px}
+  .extras-title{font-size:1.35rem;margin-bottom:8px}
+  .extras-item{padding:16px 0;border-bottom:1px solid var(--line)}
+  .extras-item-name{font-weight:600;overflow-wrap:anywhere}
+  .extras-item-name strong{color:var(--wine)}
+  .extras-item-desc{font-size:.9rem;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+  .extras-note{font-size:.8rem;color:var(--muted);margin-top:16px}
 
-  /* grid de cards — suporta 1, 2 ou 3 planos */
-  .proposta-cards-grid{position:relative;z-index:2;max-width:var(--max);margin:0 auto;}
-  .proposta-cards-grid.c1{max-width:520px;}
-  .proposta-cards-grid.c2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-  .proposta-cards-grid.c3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
-  @media(max-width:900px){
-    .proposta-cards-grid.c2,.proposta-cards-grid.c3{grid-template-columns:1fr;max-width:520px;}
-  }
-  /* badge Recomendado */
-  .badge-rec{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--bg);background:var(--wine);padding:4px 16px;border-radius:100px;white-space:nowrap;}
+  /* ── 6 · CONTATO ── */
+  .cta{background:linear-gradient(150deg,var(--wine),var(--wine-deep));color:#F5F5F7;border-radius:var(--r-cta);padding:clamp(36px,6vw,72px);display:grid;gap:40px}
+  .cta h2{font-size:clamp(1.9rem,4.2vw,3.2rem)}
+  .cta .ser{color:var(--gold)}
+  .cta-faca{display:inline-flex;align-items:center;min-height:52px;margin-top:28px;padding:0 28px;border-radius:999px;background:#fff;color:var(--wine-deep);font-weight:600;transition:transform 160ms var(--ease)}
+  .cta-faca:active{transform:scale(.97)}
+  .contatos{display:flex;flex-direction:column;gap:10px}
+  .btn-contact{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:68px;padding:12px 24px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(245,245,247,.4);color:#F5F5F7;text-align:left;transition:transform 160ms var(--ease)}
+  .btn-contact:active{transform:scale(.98)}
+  .btn-contact :focus-visible,.cta a:focus-visible,.cta button:focus-visible{outline-color:#fff}
+  .btn-contact-lbl{display:block;font-size:.8rem;color:rgba(245,245,247,.78)}
+  .btn-contact-val{display:block;font-weight:600;font-size:clamp(.85rem,3.6vw,1rem);overflow-wrap:anywhere}
+  .btn-contact svg{flex-shrink:0}
+  @media(min-width:900px){.cta{grid-template-columns:1.1fr 1fr;align-items:center}}
+  .rodape{text-align:center;font-size:.8rem;color:var(--muted);padding:32px var(--pad) 40px}
+  .rodape a{text-decoration:underline;display:inline-block;padding:12px 6px}
 
-  /* o card glassmorphism */
-  .proposta-glass-card{position:relative;
-    background: rgba(255,255,252,0.50);
-    backdrop-filter: blur(5px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border: 1px solid rgba(255,255,255,0.38);
-    border-radius: var(--r);
-    padding: 44px 44px 36px;
-    box-shadow:
-      0 12px 48px rgba(28,28,28,0.10),
-      0 1px 0 rgba(255,255,255,0.55) inset;
-
-/* animação */
-  transition:
-    transform .28s ease,
-    box-shadow .28s ease;
-
-  will-change: transform;
-}
-
-/* hover */
-.proposta-glass-card:hover{
-  transform: scale(1.025);
-
-  box-shadow:
-    0 20px 64px rgba(28,28,28,0.16),
-    0 1px 0 rgba(255,255,255,0.65) inset;
-  }
-
-  /* topo do card: label + nome do plano + descrição */
-  .glass-plan-label{
-    font-family: var(--ff-body);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: rgba(28,28,28,0.45);
-    margin-bottom: 10px;
-  }
-  .glass-plan-name{
-    font-family: var(--ff-head);
-    font-size: clamp(22px,3.5vw,32px);
-    font-weight: 700;
-    color: #1c1c1c;
-    margin-bottom: 6px;
-    line-height: 1.1;
-  }
-  .glass-plan-desc{
-    font-family: var(--ff-body);
-    font-size: 14px;
-    color: rgba(28,28,28,0.5);
-    line-height: 1.6;
-    margin-bottom: 28px;
-  }
-
-  /* divisor */
-  .glass-divider{
-    border: none;
-    border-top: 1px solid rgba(28,28,28,0.1);
-    margin: 24px 0;
-  }
-
-  /* escopo dentro do card */
-  .glass-escopo-title{
-    font-family: var(--ff-body);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: rgba(28,28,28,0.4);
-    margin-bottom: 16px;
-  }
-  .glass-escopo-list{
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 0;
-  }
-  .glass-escopo-list li{
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-family: var(--ff-body);
-    font-size: 14px;
-    color: #1c1c1c;
-    line-height: 1.5;
-  }
-  .glass-check{
-    flex-shrink: 0;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: rgba(28,28,28,0.08);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 1px;
-  }
-  .glass-check svg{
-    width: 10px;
-    height: 10px;
-  }
-
-  /* bloco de preço */
-  .glass-preco-block{
-    margin-top: 32px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(28,28,28,0.1);
-  }
-  .glass-preco-label{
-    font-family: var(--ff-body);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: rgba(28,28,28,0.4);
-    margin-bottom: 6px;
-  }
-  .glass-preco-valor{
-    font-family: var(--ff-head);
-    font-size: clamp(36px,5vw,52px);
-    font-weight: 700;
-    color: #1c1c1c;
-    line-height: 1;
-    margin-bottom: 8px;
-  }
-  .glass-preco-valor span{
-    font-family: var(--ff-body);
-    font-size: 16px;
-    font-weight: 300;
-    color: rgba(28,28,28,0.5);
-  }
-  .glass-preco-obs{
-    font-family: var(--ff-body);
-    font-size: 12px;
-    color: rgba(28,28,28,0.45);
-    font-style: italic;
-    line-height: 1.5;
-  }
-
-  /* extras abaixo do card */
-  .extras-box{background:var(--bg-snow);border:1px solid rgba(28,28,28,0.08);border-radius:var(--r);padding:32px 36px;margin-top:24px;position:relative;z-index:2;max-width:520px;margin-left:auto;margin-right:auto;}
-  .extras-title{font-family:var(--ff-head);font-size:20px;font-weight:400;color:#1c1c1c;margin-bottom:20px;}
-  .extras-item{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid rgba(28,28,28,0.08);}
-  .extras-item:last-of-type{border-bottom:none;padding-bottom:0;}
-  .extras-item-content{flex:1;}
-  .extras-item-name{font-family:var(--ff-body);font-size:15px;font-weight:500;color:#1c1c1c;margin-bottom:6px;}
-  .extras-item-name s{color:#bbb;font-weight:300;}
-  .extras-item-name strong{color:#1c1c1c;}
-  .extras-item-desc{font-family:var(--ff-body);font-size:13px;color:rgba(28,28,28,0.5);line-height:1.65;font-style:italic;}
-  .badge{flex-shrink:0;font-family:var(--ff-body);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#1c1c1c;padding:5px 12px;border-radius:4px;margin-top:2px;}
-  .extras-note{font-family:var(--ff-body);font-size:12px;color:rgba(28,28,28,0.4);font-style:italic;margin-top:16px;}
-
-  @media(max-width:900px){
-    #proposta{padding:80px 24px 100px;}
-    .proposta-glass-card{padding:32px 28px;}
-    .extras-box{padding:24px 24px;}
-    .proposta-subtitle-line{
-      padding-top: 12px;
-      margin-bottom: 100px;
-    }
-    .proposta-bg-title{
-      top: 56px;
-    }
-  }
-  @media(max-width:520px){
-    .proposta-subtitle-line{
-      margin-bottom: 48px;
-    }
-    .proposta-bg-title{
-      top: 38px;
-    }
-  }
-
-  /* ══ 6 — CONTATO ══ */
-  #contato{padding:80px 56px;}
-  .contato-block{
-    background:var(--bg-block);
-    border-radius:var(--r);
-    padding:72px 64px;
-    max-width:var(--max);
-    margin:0 auto;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:80px;
-    align-items:center;
-  }
-  .contato-big{font-family:var(--ff-head);font-size:clamp(28px,4.5vw,58px);font-weight:200;line-height:1.1;color:var(--dark);margin-bottom:20px;}
-  .contato-cta{font-family:var(--ff-head);font-size:clamp(26px,3.5vw,46px);font-weight:700;font-style:italic;color:var(--wine);display:inline-block;transition:opacity .2s,transform .2s;}
-  .contato-cta:hover{opacity:.75;transform:translateX(6px);}
-  .contato-actions{display:flex;flex-direction:column;gap:12px;}
-  .btn-contact{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-radius:var(--r);transition:all .25s ease;cursor:pointer;border:none;width:100%;text-align:left;font-family:var(--ff-body);}
-  .btn-contact-lbl{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px;}
-  .btn-contact-val{font-size:15px;font-weight:400;}
-  .btn-arrow{font-size:18px;opacity:.6;transition:transform .2s;}
-  .btn-contact:hover .btn-arrow{transform:translateX(4px);}
-  .btn-contact.solid{background:var(--wine);color:var(--bg);}
-  .btn-contact.solid:hover{background:var(--wine-mid);transform:translateY(-2px);box-shadow:0 14px 36px rgba(77,0,17,.22);}
-  .btn-contact.outline{background:transparent;border:1px solid var(--border);color:var(--dark);}
-  .btn-contact.outline:hover{border-color:var(--wine);background:rgba(77,0,17,.04);transform:translateY(-2px);}
-
-  /* ── RESPONSIVE ── */
-  @media (max-width:900px){
-    #navbar,#navbar.scrolled{padding:16px 28px;}
-    .nav-links{display:none;}
-    .hamburger{display:flex;}
-    .section-pad{padding:110px 28px 80px;}
-    #inicio{padding:80px 24px;}
-    #cases{padding:0 24px 80px;}
-    #contato{padding:60px 24px;}
-    .hero-block{grid-template-columns:1fr;gap:32px;padding:48px 32px;}
-    .hero-left{ gap:20px; }
-    .hero-right{align-items:flex-start;flex-direction:row;flex-wrap:wrap;}
-    .hero-client,.hero-meta{text-align:left;}
-    .two-col{grid-template-columns:1fr;gap:48px;}
-    #clientes .inner{padding:0 28px;}
-    .cases-outer{padding:48px 32px;}
-    .case-slide{width:200px;}
-    .contato-block{grid-template-columns:1fr;gap:48px;padding:48px 32px;}
-    .mobile-close{right:28px;}
-  }
-  @media (max-width:520px){
-    .case-slide{width:160px;}
-    .hero-block{padding:36px 24px;}
-  }
-
-  /* ── BOTÃO CONTRATO ── */
-  .btn-contrato{display:block;width:100%;margin-top:28px;padding:16px 24px;background:#1c1c1c;color:#f8f5e2;font-family:var(--ff-body);font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:15px;cursor:pointer;transition:all .25s ease;}
-  .btn-contrato:hover{background:#333;transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.15);}
+  /* ── PROPOSTA EXPIRADA ── */
+  .expirada{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:40px var(--pad)}
+  .expirada h1{font-size:clamp(2rem,5vw,3.4rem);max-width:18ch}
 
   /* ── MODAL ── */
-  .modal-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:24px;}
-  .modal-overlay.open{display:flex;}
-  .modal-box{background:#f8f5e2;border-radius:15px;width:100%;max-width:580px;max-height:90vh;overflow-y:auto;padding:48px;position:relative;}
-  .modal-close{position:absolute;top:20px;right:24px;background:none;border:none;font-size:22px;cursor:pointer;color:#999;line-height:1;transition:color .2s;}
-  .modal-close:hover{color:#1c1c1c;}
-  .modal-title{font-family:var(--ff-head);font-size:clamp(22px,4vw,32px);font-weight:700;color:#1c1c1c;margin-bottom:6px;}
-  .modal-sub{font-family:var(--ff-body);font-size:14px;color:#999;margin-bottom:36px;line-height:1.6;}
-  .modal-section{font-family:var(--ff-body);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#4d0011;margin:28px 0 14px;}
-  .form-group{margin-bottom:16px;}
-  .form-label{display:block;font-family:var(--ff-body);font-size:12px;font-weight:500;color:#1c1c1c;margin-bottom:6px;letter-spacing:.04em;}
-  .form-label .opt{color:#999;font-weight:300;}
-  .form-input,.form-textarea,.form-select{width:100%;padding:12px 16px;font-family:var(--ff-body);font-size:14px;color:#1c1c1c;background:#fafaf5;border:1px solid rgba(77,0,17,.12);border-radius:8px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none;}
-  .form-input:focus,.form-textarea:focus,.form-select:focus{border-color:#4d0011;box-shadow:0 0 0 3px rgba(77,0,17,.08);}
-  .form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;}
-  .form-input.loading{color:#999;background:#f5f2e0;}
-  .form-textarea{resize:vertical;min-height:90px;}
-  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  .btn-submit{display:block;width:100%;margin-top:28px;padding:16px 24px;background:#4d0011;color:#f8f5e2;font-family:var(--ff-body);font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:15px;cursor:pointer;transition:all .25s ease;}
-  .btn-submit:hover{background:#7a0019;transform:translateY(-2px);box-shadow:0 12px 32px rgba(77,0,17,.22);}
-  .btn-submit:disabled{background:#999;cursor:not-allowed;transform:none;box-shadow:none;}
-  @media(max-width:560px){.modal-box{padding:32px 24px;}.form-row{grid-template-columns:1fr;}}
+  .modal-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(20,15,13,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px}
+  .modal-overlay.open{display:flex}
+  .modal-box{position:relative;width:100%;max-width:580px;max-height:calc(100svh - 32px);overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-radius:var(--r);box-shadow:var(--sh-lg);padding:clamp(28px,5vw,44px)}
+  .modal-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  .modal-title{font-family:'Merriweather',Georgia,serif;font-style:italic;font-weight:400;font-size:1.6rem;letter-spacing:-.02em;margin:0 40px 8px 0}
+  .modal-sub{font-size:.95rem;color:var(--muted);margin-bottom:24px}
+  .modal-section{font-size:.95rem;font-weight:600;color:var(--wine);margin:28px 0 14px}
+  .form-group{margin-bottom:14px}
+  .form-label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+  .opt{font-weight:400}
+  .form-input,.form-textarea,.form-select{width:100%;min-height:48px;padding:12px 14px;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-field);-webkit-appearance:none;appearance:none}
+  .form-input:focus-visible,.form-textarea:focus-visible,.form-select:focus-visible{outline:2px solid var(--wine);outline-offset:1px;border-radius:var(--r-field)}
+  .form-select{padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236E6E73' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+  .form-input.loading{color:var(--muted)}
+  .form-textarea{resize:vertical;min-height:96px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.form-row{grid-template-columns:1fr}}
+  .aceite{display:flex;gap:12px;align-items:flex-start;min-height:44px;font-size:.9rem;color:var(--apoio);margin-top:8px}
+  .aceite input{width:22px;height:22px;flex-shrink:0;accent-color:var(--wine)}
+  .aceite a{text-decoration:underline;color:var(--wine)}
+  .btn-submit{display:block;width:100%;min-height:52px;margin-top:20px;border-radius:999px;background:var(--wine);color:#fff;font-weight:600;transition:transform 160ms var(--ease)}
+  .btn-submit:active{transform:scale(.98)}
+  .btn-submit:disabled{opacity:.6;cursor:not-allowed}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .js .reveal{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
 
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
 <!-- NAVBAR -->
-<nav id="navbar">
-  <div class="nav-logo">
-    <img src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/brand/wine_sevenlab_logo.png" alt="Sevenlab"
-         onerror="this.style.display='none';document.querySelector('.nav-logo-fallback').style.display='block'">
-    <span class="nav-logo-fallback">Sevenlab</span>
-  </div>
-  <ul class="nav-links">
-    <li><a href="#inicio"    data-s="inicio">Início</a></li>
+<nav class="nav glass" id="navbar" aria-label="Seções da proposta">
+  <a class="marca" href="#inicio"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/brand/wine_sevenlab_logo.webp" width="98" height="26" alt="Sevenlab"></a>
+  <ul class="links">
     <li><a href="#sobre-nos" data-s="sobre-nos">Sobre nós</a></li>
-    <li><a href="#cases"     data-s="cases">Cases</a></li>
-    <li><a href="#clientes"  data-s="clientes">Clientes</a></li>
-    <li><a href="#proposta"  data-s="proposta">Proposta</a></li>
-    <li><a href="#contato"   data-s="contato">Contato</a></li>
+    <li><a href="#cases" data-s="cases">Cases</a></li>
+    <li><a href="#clientes" data-s="clientes">Clientes</a></li>
+    <li><a href="#proposta" data-s="proposta">Proposta</a></li>
+    <li><a href="#contato" data-s="contato">Contato</a></li>
   </ul>
-  <button class="hamburger" id="hamburger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="nav-dir">
+    <a class="go" href="https://wa.me/5511933566532" target="_blank" rel="noopener">Vamos conversar</a>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menu" aria-controls="mobileMenu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
 </nav>
 
-<!-- MOBILE MENU -->
+<!-- MENU NO CELULAR -->
 <div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-close" id="mobileClose">✕</button>
-  <a href="#inicio"    class="mob-link">Início</a>
+  <button class="mobile-close" id="mobileClose" type="button" aria-label="Fechar menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
   <a href="#sobre-nos" class="mob-link">Sobre nós</a>
-  <a href="#cases"     class="mob-link">Cases</a>
-  <a href="#clientes"  class="mob-link">Clientes</a>
-  <a href="#proposta"  class="mob-link">Proposta</a>
-  <a href="#contato"   class="mob-link">Contato</a>
+  <a href="#cases" class="mob-link">Cases</a>
+  <a href="#clientes" class="mob-link">Clientes</a>
+  <a href="#proposta" class="mob-link">Proposta</a>
+  <a href="#contato" class="mob-link">Contato</a>
 </div>
 
-<!-- 1 · HERO -->
+<main id="conteudo">
+
+<!-- 1 · INÍCIO -->
 <section id="inicio">
-  <div class="hero-block">
-    <div class="hero-left">
-      <h1 class="hero-title">Proposta Comercial</h1>
-      <p class="hero-solucao">{{TEXTO_SOLUCAO}}</p>
+  <div class="inner hero">
+    <div>
+      <h1>Proposta <span class="ser">comercial</span></h1>
+      <p class="lede">{{TEXTO_SOLUCAO}}</p>
     </div>
-    <div class="hero-right">
-      <div class="hero-divider"></div>
+    <div class="card hero-para">
+      <p class="hero-rotulo">Preparada para</p>
       <p class="hero-client">{{NOME_CLIENTE}}</p>
       <p class="hero-meta">{{DATA_RESPONSAVEL}}</p>
     </div>
@@ -540,141 +268,126 @@
 </section>
 
 <!-- 2 · SOBRE NÓS -->
-<section id="sobre-nos" class="section-pad">
-  <div class="inner">
-    <div class="two-col">
-      <div class="reveal">
-        <span class="label">Sobre nós</span>
-        <p class="sobre-hello">Olá,</p>
-        <p class="sobre-subtitle">Somos a Sevenlab marketing</p>
-        <p class="body-text">Ajudamos marcas a se posicionarem com clareza, se destacarem no mercado e se conectarem com seu público, unindo <strong>estratégia, criatividade inteligente</strong> e <strong>inteligência de dados</strong> para gerar resultados de verdade.</p>
-      </div>
-      <div class="reveal d2">
-        <h2 class="como-fazemos-title">Como fazemos isso?</h2>
-        <p class="body-text">Adotamos uma abordagem consultiva e estratégica, analisando o momento e os objetivos reais da sua empresa para criar <strong>soluções personalizadas.</strong></p>
-        <div class="quote-block">
-          <p>Tudo é pensado com base em dados, criatividade e propósito — nada é por acaso.</p>
-        </div>
-      </div>
+<section id="sobre-nos" class="secao">
+  <div class="inner duas">
+    <div class="card reveal">
+      <h2>Olá, somos a <span class="ser">Sevenlab</span></h2>
+      <p>Ajudamos marcas a se posicionarem com clareza, se destacarem no mercado e se conectarem com seu público, unindo <strong>estratégia, criatividade inteligente</strong> e <strong>inteligência de dados</strong> para gerar resultados de verdade.</p>
+    </div>
+    <div class="card reveal d1">
+      <h3>Como fazemos isso?</h3>
+      <p>Adotamos uma abordagem consultiva e estratégica, analisando o momento e os objetivos reais da sua empresa para criar <strong>soluções personalizadas.</strong></p>
+      <div class="quote"><p>Tudo é pensado com base em dados, criatividade e propósito: nada é por acaso.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 3 · CASES -->
-<section id="cases">
-  <div class="cases-outer reveal">
-    <div class="cases-header">
-      <span class="label">Cases</span>
-      <h2 style="font-family:var(--ff-head);font-size:clamp(32px,4.5vw,56px);font-weight:400;line-height:1.1;color:var(--dark)">
-        Resultados que <em style="font-style:italic;color:var(--wine)">falam por si</em>
-      </h2>
+<section id="cases" class="secao">
+  <div class="inner reveal">
+    <div class="cab"><h2>Resultados que <span class="ser">falam por si</span></h2></div>
+    <div class="cases-track-outer" id="casesOuter">
+      <div class="cases-track" id="casesTrack">
+        <div class="case-slide"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(1).webp" width="1080" height="1350" alt="Peça do portfólio da Sevenlab 1" loading="lazy"></div>
+        <div class="case-slide"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(2).webp" width="1080" height="1350" alt="Peça do portfólio da Sevenlab 2" loading="lazy"></div>
+        <div class="case-slide"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(3).webp" width="1080" height="1350" alt="Peça do portfólio da Sevenlab 3" loading="lazy"></div>
+        <div class="case-slide"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(4).webp" width="1080" height="1350" alt="Peça do portfólio da Sevenlab 4" loading="lazy"></div>
+        <div class="case-slide"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(5).webp" width="1080" height="1350" alt="Peça do portfólio da Sevenlab 5" loading="lazy"></div>
+        <div class="case-slide"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(6).webp" width="1080" height="1350" alt="Peça do portfólio da Sevenlab 6" loading="lazy"></div>
+        <div class="case-slide"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(7).webp" width="1080" height="1350" alt="Peça do portfólio da Sevenlab 7" loading="lazy"></div>
+        <!-- repetição para a volta sem corte -->
+        <div class="case-slide" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(1).webp" width="1080" height="1350" alt="" loading="lazy"></div>
+        <div class="case-slide" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(2).webp" width="1080" height="1350" alt="" loading="lazy"></div>
+        <div class="case-slide" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(3).webp" width="1080" height="1350" alt="" loading="lazy"></div>
+        <div class="case-slide" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(4).webp" width="1080" height="1350" alt="" loading="lazy"></div>
+        <div class="case-slide" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(5).webp" width="1080" height="1350" alt="" loading="lazy"></div>
+        <div class="case-slide" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(6).webp" width="1080" height="1350" alt="" loading="lazy"></div>
+        <div class="case-slide" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(7).webp" width="1080" height="1350" alt="" loading="lazy"></div>
+      </div>
     </div>
-    <div class="cases-carousel-wrapper">
-      <div class="cases-track-outer" id="casesOuter">
-        <div class="cases-track" id="casesTrack">
-          <!-- SET 1 -->
-          <div class="case-slide"><img src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/cases/cases-posts-sevenlab(1).jpg" alt="Case 1" loading="lazy"></div>
-          <div class="case-slide"><img src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/cases/cases-posts-sevenlab(2).jpg" alt="Case 2" loading="lazy"></div>
-          <div class="case-slide"><img src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/cases/cases-posts-sevenlab(3).jpg" alt="Case 3" loading="lazy"></div>
-          <div class="case-slide"><img src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/cases/cases-posts-sevenlab(4).jpg" alt="Case 4" loading="lazy"></div>
-          <div class="case-slide"><img src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/cases/cases-posts-sevenlab(5).jpg" alt="Case 5" loading="lazy"></div>
-          <div class="case-slide"><img src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/cases/cases-posts-sevenlab(6).jpg" alt="Case 6" loading="lazy"></div>
-          <div class="case-slide"><img src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/cases/cases-posts-sevenlab(7).jpg" alt="Case 7" loading="lazy"></div>
-          <!-- SET 2 — duplicado para loop infinito -->
-          <div class="case-slide"><img src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/cases/cases-posts-sevenlab(1).jpg" alt="Case 1" loading="lazy"></div>
-          <div class="case-slide"><img src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/cases/cases-posts-sevenlab(2).jpg" alt="Case 2" loading="lazy"></div>
-          <div class="case-slide"><img src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/cases/cases-posts-sevenlab(3).jpg" alt="Case 3" loading="lazy"></div>
-          <div class="case-slide"><img src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/cases/cases-posts-sevenlab(4).jpg" alt="Case 4" loading="lazy"></div>
-          <div class="case-slide"><img src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/cases/cases-posts-sevenlab(5).jpg" alt="Case 5" loading="lazy"></div>
-          <div class="case-slide"><img src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/cases/cases-posts-sevenlab(6).jpg" alt="Case 6" loading="lazy"></div>
-          <div class="case-slide"><img src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/cases/cases-posts-sevenlab(7).jpg" alt="Case 7" loading="lazy"></div>
-        </div>
-      </div>
-      <div class="cases-arrows">
-        <button class="case-arrow" id="casePrev">&#8592;</button>
-        <button class="case-arrow" id="caseNext">&#8594;</button>
-      </div>
+    <div class="cases-arrows">
+      <button class="case-arrow" id="casePrev" type="button" aria-label="Peça anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button class="case-arrow" id="caseNext" type="button" aria-label="Próxima peça"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </div>
 </section>
 
 <!-- 4 · CLIENTES -->
-<section id="clientes" class="section-pad">
+<section id="clientes" class="secao">
   <div class="inner reveal">
-    <span class="label">Clientes</span>
-    <h2 style="font-family:var(--ff-head);font-size:clamp(32px,4.5vw,56px);font-weight:400;line-height:1.1;color:var(--dark)">
-      Alguns de nossos <em style="font-style:italic;color:var(--wine)">clientes</em>
-    </h2>
-    <p class="body-text" style="max-width:560px;margin-top:14px">
-      Mais do que marcas, lidamos com <strong>histórias</strong> — e aqui estão algumas que confiaram na nossa visão para transformar ideias em <strong>resultados reais.</strong>
-    </p>
+    <div class="cab">
+      <h2>Alguns de nossos <span class="ser">clientes</span></h2>
+      <p class="lede">Mais do que marcas, lidamos com histórias, e aqui estão algumas que confiaram na nossa visão para transformar ideias em resultados reais.</p>
+    </div>
   </div>
   <div class="clients-rail">
     <div class="clients-track">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(1).png" alt="Cliente 1">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(2).png" alt="Cliente 2">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(3).png" alt="Cliente 3">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(4).png" alt="Cliente 4">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(5).png" alt="Cliente 5">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(6).png" alt="Cliente 6">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(7).png" alt="Cliente 7">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(8).png" alt="Cliente 8">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(1).png" alt="Cliente 1">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(2).png" alt="Cliente 2">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(3).png" alt="Cliente 3">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(4).png" alt="Cliente 4">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(5).png" alt="Cliente 5">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(6).png" alt="Cliente 6">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(7).png" alt="Cliente 7">
-      <img class="client-logo" src="https://raw.githubusercontent.com/7labmkt/sevenlab-assets/main/clientes/logos-clientes-sevenlab(8).png" alt="Cliente 8">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(1).webp" width="120" height="120" alt="Cliente 1" loading="lazy">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(2).webp" width="120" height="120" alt="Cliente 2" loading="lazy">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(3).webp" width="120" height="120" alt="Cliente 3" loading="lazy">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(4).webp" width="120" height="120" alt="Cliente 4" loading="lazy">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(5).webp" width="120" height="120" alt="Cliente 5" loading="lazy">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(6).webp" width="120" height="120" alt="Cliente 6" loading="lazy">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(7).webp" width="120" height="120" alt="Cliente 7" loading="lazy">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(8).webp" width="120" height="120" alt="Cliente 8" loading="lazy">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(1).webp" width="120" height="120" alt="" aria-hidden="true" loading="lazy">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(2).webp" width="120" height="120" alt="" aria-hidden="true" loading="lazy">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(3).webp" width="120" height="120" alt="" aria-hidden="true" loading="lazy">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(4).webp" width="120" height="120" alt="" aria-hidden="true" loading="lazy">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(5).webp" width="120" height="120" alt="" aria-hidden="true" loading="lazy">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(6).webp" width="120" height="120" alt="" aria-hidden="true" loading="lazy">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(7).webp" width="120" height="120" alt="" aria-hidden="true" loading="lazy">
+      <img class="client-logo" src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/clientes/logos-clientes-sevenlab(8).webp" width="120" height="120" alt="" aria-hidden="true" loading="lazy">
     </div>
   </div>
 </section>
 
 <!-- 5 · PROPOSTA -->
 <section id="proposta">
+  <h2 class="proposta-subtitle-line">Nossa solução personalizada para você</h2>
+  <div class="proposta-bg-title" aria-hidden="true">Proposta</div>
 
-  <!-- título gigante atrás dos cards -->
-  <div class="proposta-bg-title">Proposta</div>
-
-  <!-- subtítulo sobre o fundo -->
-  <div class="proposta-subtitle-line">
-    <p>Nossa solução personalizada para você</p>
-  </div>
-
-  <!-- grid de cards (c1/c2/c3 via placeholder) -->
+  <!-- grid de cards (c1/c2/c3 pelo marcador) -->
   <div class="proposta-cards-grid {{GRID_CLASS}} reveal">
     {{CARDS_HTML}}
   </div>
 
   <!-- serviços extras (vazio se não houver) -->
   {{EXTRAS_HTML}}
-
 </section>
+
 <!-- 6 · CONTATO -->
-<section id="contato">
-  <div class="contato-block reveal">
-    <div>
-      <p class="contato-big">Grandes marcas nascem de uma grande decisão.</p>
-      <a href="https://wa.me/5511933566532" target="_blank" class="contato-cta">Faça a sua.</a>
-    </div>
-    <div class="contato-actions">
-      <a href="https://wa.me/5511933566532" target="_blank" class="btn-contact solid">
-        <div><p class="btn-contact-lbl">WhatsApp / Telefone</p><p class="btn-contact-val">11 93356-6532</p></div>
-        <span class="btn-arrow">→</span>
-      </a>
-      <a href="mailto:contato@7labmarketing.com.br" class="btn-contact outline">
-        <div><p class="btn-contact-lbl">E-mail</p><p class="btn-contact-val">contato@7labmarketing.com.br</p></div>
-        <span class="btn-arrow">→</span>
-      </a>
-      <button class="btn-contact outline" id="btnPix">
-        <div><p class="btn-contact-lbl">Pix</p><p class="btn-contact-val" id="pixVal">53.783.864/0001-93</p></div>
-        <span class="btn-arrow" id="pixArrow">⎘</span>
-      </button>
+<section id="contato" class="secao">
+  <div class="inner">
+    <div class="cta reveal">
+      <div>
+        <h2>Grandes marcas nascem de uma <span class="ser">grande decisão.</span></h2>
+        <a href="https://wa.me/5511933566532" target="_blank" rel="noopener" class="cta-faca">Faça a sua</a>
+      </div>
+      <div class="contatos">
+        <a href="https://wa.me/5511933566532" target="_blank" rel="noopener" class="btn-contact">
+          <span><span class="btn-contact-lbl">WhatsApp / Telefone</span><span class="btn-contact-val">11 93356-6532</span></span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="mailto:contato@7labmarketing.com.br" class="btn-contact">
+          <span><span class="btn-contact-lbl">E-mail</span><span class="btn-contact-val">contato@7labmarketing.com.br</span></span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="btn-contact" id="btnPix" type="button">
+          <span><span class="btn-contact-lbl">Pix (toque para copiar)</span><span class="btn-contact-val" id="pixVal" aria-live="polite">53.783.864/0001-93</span></span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        </button>
+      </div>
     </div>
   </div>
-  <p style="text-align:center;font-family:var(--ff-body);font-size:11px;color:rgba(28,28,28,0.28);margin-top:24px;">Proposta elaborada por {{AUTOR_INTERNO}} — Sevenlab</p>
 </section>
+
+</main>
+
+<footer class="rodape">
+  <p>Proposta elaborada por {{AUTOR_INTERNO}} — Sevenlab</p>
+  <a href="https://dados.7labmarketing.com.br/politics" target="_blank" rel="noopener">Política de Privacidade</a>
+</footer>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -686,92 +399,76 @@ document.addEventListener('DOMContentLoaded', function() {
     const diffDias = Math.floor((new Date() - dataEnvio) / 86400000);
     if (diffDias >= LIMITE_DIAS) {
       document.body.innerHTML = `
-        <section style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;background:var(--bg);">
-          <p style="font-family:var(--ff-body);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin-bottom:20px;">Proposta expirada</p>
-          <h1 style="font-family:var(--ff-head);font-size:clamp(32px,5vw,52px);font-weight:400;color:var(--dark);max-width:640px;line-height:1.15;margin-bottom:20px;">Essa proposta já não está mais disponível.</h1>
-          <p style="font-family:var(--ff-body);font-size:16px;color:var(--mid);max-width:480px;margin-bottom:36px;line-height:1.7;">Condições e valores podem ter mudado. Fale com a gente pra receber uma proposta atualizada.</p>
-          <a href="https://wa.me/5511933566532" target="_blank" style="font-family:var(--ff-head);font-size:clamp(22px,3vw,32px);font-weight:700;font-style:italic;color:var(--wine);">Fale com a Sevenlab →</a>
-        </section>`;
-      return; // não roda o resto do script — a página já foi substituída
+        <main class="expirada">
+          <p style="color:var(--wine);font-weight:600">Proposta expirada</p>
+          <h1>Essa proposta já não está mais <span class="ser">disponível.</span></h1>
+          <p class="lede">Condições e valores podem ter mudado. Fale com a gente para receber uma proposta atualizada.</p>
+          <a href="https://wa.me/5511933566532" target="_blank" rel="noopener" class="go">Vamos conversar</a>
+        </main>`;
+      return; // não roda o resto do script: a página já foi substituída
     }
   }
 
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40), {passive:true});
+  const parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* active nav */
-  const navAs = document.querySelectorAll('.nav-links a[data-s]');
-  document.querySelectorAll('section[id]').forEach(s => {
-    new IntersectionObserver(entries => {
-      entries.forEach(e => { if(e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.dataset.s === e.target.id)); });
-    }, {threshold:.4}).observe(s);
-  });
+  /* seção atual no menu */
+  const navAs = document.querySelectorAll('.links a[data-s]');
+  const secObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) navAs.forEach(a => a.classList.toggle('active', a.dataset.s === e.target.id)); });
+  }, {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(s => secObs.observe(s));
 
-  /* reveal */
+  /* entrada */
   const revObs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); revObs.unobserve(e.target); } });
-  }, {threshold:.1});
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); } });
+  }, {threshold: 0, rootMargin: '0px 0px -8% 0px'});
   document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
 
-  /* mobile menu */
+  /* menu no celular */
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
   const mobileClose = document.getElementById('mobileClose');
-  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
-  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
-  document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('open')));
+  const menu = abrir => {
+    mobileMenu.classList.toggle('open', abrir);
+    hamburger.setAttribute('aria-expanded', String(abrir));
+    document.body.style.overflow = abrir ? 'hidden' : '';
+  };
+  hamburger.addEventListener('click', () => { menu(true); mobileClose.focus(); });
+  mobileClose.addEventListener('click', () => { menu(false); hamburger.focus(); });
+  document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => menu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobileMenu.classList.contains('open')) { menu(false); hamburger.focus(); } });
 
-  /* pix copy */
+  /* copiar o Pix */
   const btnPix = document.getElementById('btnPix');
   if (btnPix) {
     btnPix.addEventListener('click', () => {
       navigator.clipboard.writeText('53.783.864/0001-93').then(() => {
-        const val = document.getElementById('pixVal'), arr = document.getElementById('pixArrow');
-        val.textContent = 'Copiado!'; arr.textContent = '✓';
-        setTimeout(() => { val.textContent = '53.783.864/0001-93'; arr.textContent = '⎘'; }, 2500);
+        const val = document.getElementById('pixVal');
+        val.textContent = 'Copiado';
+        setTimeout(() => { val.textContent = '53.783.864/0001-93'; }, 2500);
       });
     });
   }
 
-  /* cases carousel — auto + setas */
+  /* carrossel: anda sozinho só quando está na tela; setas avançam uma peça */
+  const outer = document.getElementById('casesOuter');
   const track = document.getElementById('casesTrack');
-  let offset = 0;
-  const slideW = () => track.querySelector('.case-slide').offsetWidth + 16; // width + gap
+  let x = 0, pausado = false, naTela = false, passo = 0, raf = 0;
+  const medir = () => { passo = track.querySelector('.case-slide').offsetWidth + 16; };
+  const andar = dx => { const volta = passo * 7; x = ((x + dx) % volta + volta) % volta; track.style.transform = 'translate3d(' + -x + 'px,0,0)'; };
+  const quadro = () => { if (!pausado) andar(0.5); raf = naTela ? requestAnimationFrame(quadro) : 0; };
+  medir();
+  window.addEventListener('resize', medir);
+  if (!parado) new IntersectionObserver(entries => {
+    naTela = entries[0].isIntersecting;
+    if (naTela && !raf) raf = requestAnimationFrame(quadro);
+  }).observe(outer);
+  document.getElementById('caseNext').addEventListener('click', () => andar(passo));
+  document.getElementById('casePrev').addEventListener('click', () => andar(-passo));
+  outer.addEventListener('pointerenter', () => pausado = true);
+  outer.addEventListener('pointerleave', () => pausado = false);
 
-  /* setas pausam e adiantam o CSS animation convertendo para JS manual */
-  let autoX = 0;
-  let paused = false;
-  let rafId;
-  const speed = 0.5; // px por frame
-
-  function animLoop() {
-    if (!paused) {
-      autoX += speed;
-      const half = (slideW() * 7); // 7 slides por set
-      if (autoX >= half) autoX -= half;
-      track.style.transform = `translateX(-${autoX}px)`;
-      track.style.animation = 'none'; // desativa CSS animation e usa JS
-    }
-    rafId = requestAnimationFrame(animLoop);
-  }
-  animLoop();
-
-  document.getElementById('caseNext').addEventListener('click', () => {
-    autoX += slideW();
-    const half = slideW() * 7;
-    if (autoX >= half) autoX -= half;
-    track.style.transform = `translateX(-${autoX}px)`;
-  });
-  document.getElementById('casePrev').addEventListener('click', () => {
-    autoX -= slideW();
-    if (autoX < 0) autoX += slideW() * 7;
-    track.style.transform = `translateX(-${autoX}px)`;
-  });
-
-  track.addEventListener('mouseenter', () => paused = true);
-  track.addEventListener('mouseleave', () => paused = false);
-
-  /* envio via fetch */
+  /* envio dos dados para o contrato */
   document.getElementById('formContrato').addEventListener('submit', async function(e) {
     e.preventDefault();
     const btn = document.getElementById('btnSubmit');
@@ -789,6 +486,7 @@ document.addEventListener('DOMContentLoaded', function() {
 }); // DOMContentLoaded
 
 /* ── funções globais (chamadas pelo onclick no HTML) ── */
+let voltarFoco = null;
 function abrirModal(btn) {
   const card = btn.closest('.proposta-glass-card');
   const plano  = card.querySelector('.glass-plan-name')?.textContent.trim() || '';
@@ -802,15 +500,29 @@ function abrirModal(btn) {
   document.getElementById('dataInicio').value = new Date().toISOString().split('T')[0];
   document.getElementById('modalOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
+  voltarFoco = btn;
+  document.getElementById('cnpj').focus();
 }
 function fecharModal() {
-  document.getElementById('modalOverlay').classList.remove('open');
+  const m = document.getElementById('modalOverlay');
+  if (!m || !m.classList.contains('open')) return;
+  m.classList.remove('open');
   document.body.style.overflow = '';
+  if (voltarFoco) voltarFoco.focus();
 }
 function fecharModalFora(e) {
   if (e.target === document.getElementById('modalOverlay')) fecharModal();
 }
-document.addEventListener('keydown', e => { if(e.key === 'Escape') fecharModal(); });
+document.addEventListener('keydown', e => {
+  const m = document.getElementById('modalOverlay');
+  if (!m || !m.classList.contains('open')) return;
+  if (e.key === 'Escape') fecharModal();
+  if (e.key !== 'Tab') return; // o foco fica dentro da janela
+  const itens = Array.from(m.querySelectorAll('button,input:not([type=hidden]),select,textarea,a[href]'));
+  const primeiro = itens[0], ultimo = itens[itens.length - 1];
+  if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+  else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+});
 
 let cnpjTimer;
 function buscarCNPJ(val) {
@@ -834,11 +546,13 @@ function buscarCNPJ(val) {
 }
 </script>
 
-<!-- MODAL CONTRATO -->
+<!-- JANELA DO CONTRATO -->
 <div class="modal-overlay" id="modalOverlay" onclick="fecharModalFora(event)">
-  <div class="modal-box">
-    <button class="modal-close" onclick="fecharModal()">✕</button>
-    <h2 class="modal-title">Vamos formalizar.</h2>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <button class="modal-close" type="button" onclick="fecharModal()" aria-label="Fechar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 class="modal-title" id="modalTitulo">Vamos formalizar.</h2>
     <p class="modal-sub">Preencha os dados abaixo para darmos início ao contrato. Leva menos de 2 minutos.</p>
 
     <form id="formContrato" method="POST">
@@ -848,51 +562,51 @@ function buscarCNPJ(val) {
 
       <p class="modal-section">1. Dados da empresa / cliente</p>
       <div class="form-group">
-        <label class="form-label">CNPJ ou CPF</label>
+        <label class="form-label" for="cnpj">CNPJ ou CPF</label>
         <input class="form-input" type="text" name="CNPJ/CPF" id="cnpj" placeholder="00.000.000/0000-00 ou 000.000.000-00" oninput="buscarCNPJ(this.value)" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Razão social</label>
+        <label class="form-label" for="razaoSocial">Razão social</label>
         <input class="form-input" type="text" name="Razão Social" id="razaoSocial" placeholder="Nome da empresa" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Endereço completo</label>
+        <label class="form-label" for="endereco">Endereço completo</label>
         <input class="form-input" type="text" name="Endereço" id="endereco" placeholder="Rua, número, cidade, estado" required>
       </div>
       <div class="form-group">
-        <label class="form-label">E-mail da empresa</label>
-        <input class="form-input" type="email" name="E-mail Empresa" placeholder="contato@empresa.com.br" required>
+        <label class="form-label" for="emailEmpresa">E-mail da empresa</label>
+        <input class="form-input" type="email" id="emailEmpresa" name="E-mail Empresa" placeholder="contato@empresa.com.br" required>
       </div>
 
       <p class="modal-section">2. Representante legal</p>
       <div class="form-group">
-        <label class="form-label">Nome completo</label>
-        <input class="form-input" type="text" name="Nome Representante" placeholder="Nome completo" required>
+        <label class="form-label" for="repNome">Nome completo</label>
+        <input class="form-input" type="text" id="repNome" name="Nome Representante" placeholder="Nome completo" required>
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">CPF</label>
-          <input class="form-input" type="text" name="CPF Representante" placeholder="000.000.000-00" required>
+          <label class="form-label" for="repCpf">CPF</label>
+          <input class="form-input" type="text" id="repCpf" name="CPF Representante" placeholder="000.000.000-00" required>
         </div>
         <div class="form-group">
-          <label class="form-label">Cargo <span class="opt">(opcional)</span></label>
-          <input class="form-input" type="text" name="Cargo" placeholder="Ex: Sócio, Diretor">
+          <label class="form-label" for="repCargo">Cargo <span class="opt">(opcional)</span></label>
+          <input class="form-input" type="text" id="repCargo" name="Cargo" placeholder="Ex.: Sócio, Diretor">
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">E-mail do representante</label>
-        <input class="form-input" type="email" name="E-mail Representante" placeholder="representante@empresa.com.br" required>
+        <label class="form-label" for="repEmail">E-mail do representante</label>
+        <input class="form-input" type="email" id="repEmail" name="E-mail Representante" placeholder="representante@empresa.com.br" required>
       </div>
 
       <p class="modal-section">3. Informações do serviço</p>
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">Data de início</label>
+          <label class="form-label" for="dataInicio">Data de início</label>
           <input class="form-input" type="date" name="Data de Início" id="dataInicio" required>
         </div>
         <div class="form-group">
-          <label class="form-label">Prazo do contrato <span class="opt">(se aplicável)</span></label>
-          <select class="form-select" name="Prazo do Contrato">
+          <label class="form-label" for="prazo">Prazo do contrato <span class="opt">(se aplicável)</span></label>
+          <select class="form-select" id="prazo" name="Prazo do Contrato">
             <option value="" disabled selected>Selecione</option>
             <option value="3 meses">3 meses</option>
             <option value="6 meses">6 meses</option>
@@ -901,10 +615,13 @@ function buscarCNPJ(val) {
         </div>
       </div>
 
-      <p class="modal-section">4. Observações <span class="opt" style="text-transform:none;letter-spacing:0;font-size:12px">(opcional)</span></p>
+      <p class="modal-section">4. Observações <span class="opt">(opcional)</span></p>
       <div class="form-group">
-        <textarea class="form-textarea" name="Observações" placeholder="Escreva aqui o que achar importante..."></textarea>
+        <textarea class="form-textarea" name="Observações" aria-label="Observações" placeholder="Escreva aqui o que achar importante..."></textarea>
       </div>
+
+      <label class="aceite"><input type="checkbox" name="Aceite da Política de Privacidade" value="sim" required>
+        <span>Li e aceito a <a href="https://dados.7labmarketing.com.br/politics" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
 
       <button class="btn-submit" type="submit" id="btnSubmit">Enviar dados</button>
     </form>
