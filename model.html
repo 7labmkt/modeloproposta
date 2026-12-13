@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@1,300;1,400&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@1,300;1,400&family=Inter:wght@400;500;600;700;800&display=swap">
 <script>document.documentElement.classList.add('js');</script>
 <style>
   /* Valores do design system da Sevenlab (26/11/2026). */
@@ -55,13 +55,15 @@
 
   /* ── NAVBAR (vidro do design system) ── */
   .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:200;width:min(calc(100% - 28px),1020px);height:60px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 8px 0 24px}
-  .glass{isolation:isolate;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5);
+  .glass{isolation:isolate;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     box-shadow:inset 1px 0 .5px rgba(30,30,24,.2),inset -1px 0 .5px rgba(30,30,24,.2),inset 0 0 14px rgba(255,255,255,.25),0 0 0 .5px rgba(30,30,24,.1),0 16px 34px -14px rgba(10,16,32,.4)}
   .marca{display:flex;align-items:center;min-height:44px}
   .marca img{height:26px;width:auto}
   .links{display:none;gap:2px;list-style:none}
   .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:.875rem;font-weight:500;border-radius:999px}
-  .links a.active{color:var(--wine);background:rgba(76,0,19,.08)}
+  .links a.active{color:var(--ink);background:rgba(29,29,31,.08)}
+  .nav :focus-visible{outline-color:var(--ink);border-radius:999px}
+  .nav{-webkit-tap-highlight-color:transparent}
   .go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--wine);color:#fff;font-weight:600;font-size:.875rem;transition:transform 160ms var(--ease)}
   .go:active{transform:scale(.97)}
   .nav-dir{display:flex;align-items:center;gap:4px}
@@ -77,12 +79,23 @@
   /* ── ENTRADA (só com JavaScript; sem ele, tudo aparece) ── */
   .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
   .js .reveal.visible{opacity:1;transform:none}
-  .js .reveal.d1{transition-delay:.09s}.js .reveal.d2{transition-delay:.18s}
+  .js .proposta-cards-grid.reveal{opacity:1;transform:none;transition:none}
+  .js .proposta-cards-grid.reveal>*{opacity:0}
+  .js .proposta-cards-grid.visible>*{opacity:1;animation:entrar .6s var(--ease) backwards}
+  .proposta-cards-grid.visible>:nth-child(2){animation-delay:.07s}
+  .proposta-cards-grid.visible>:nth-child(3){animation-delay:.14s}
+  @keyframes entrar{from{opacity:0;translate:0 20px}}
 
   /* ── 1 · INÍCIO ── */
   #inicio{padding-top:clamp(128px,18vh,190px)}
   .hero{display:grid;gap:36px}
-  .hero h1{margin-bottom:24px}
+  .hero h1{margin-bottom:20px}
+  .hero .lede{font-size:clamp(.95rem,1.1vw,1.05rem);max-width:56ch}
+  .prazo{display:flex;gap:10px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;line-height:1.35}
+  .prazo[hidden]{display:none}
+  .prazo svg{flex-shrink:0;color:var(--wine)}
+  .prazo strong{display:block;font-weight:600;font-variant-numeric:tabular-nums}
+  .prazo span span{color:var(--muted);font-size:.8rem}
   .hero-para{padding:28px}
   .hero-rotulo{font-size:.875rem;color:var(--muted);margin-bottom:6px}
   .hero-client{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:600;letter-spacing:-.03em;line-height:1.15;color:var(--wine);overflow-wrap:anywhere}
@@ -92,20 +105,30 @@
   /* ── 2 · SOBRE ── */
   .duas{display:grid;gap:16px}
   .duas p{color:var(--apoio)}
-  .duas h2{margin-bottom:20px}
-  .duas h3{margin-bottom:16px;color:var(--ink)}
-  .quote{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
-  .quote p{font-family:'Merriweather',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.45;color:var(--wine)}
+  .duas h2{font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:24px}
+  .duas h2 img{display:block;width:min(100%,300px);height:auto;margin-top:14px}
+  .duas h3{margin-bottom:14px;color:var(--ink)}
+  .sobre-grande{font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.45;letter-spacing:-.015em;margin-top:18px}
+  .duas .sobre-grande{color:var(--ink)}
+  .pilares{list-style:none;margin-top:22px}
+  .pilares li{padding:12px 0;border-top:1px solid var(--line);color:var(--apoio)}
+  .pilares strong{display:block;color:var(--ink)}
+  .quote{margin-top:18px;padding-top:22px;border-top:1px solid var(--line)}
+  .quote p{font-family:'Merriweather',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.5;color:var(--wine)}
   @media(min-width:900px){.duas{grid-template-columns:1fr 1fr}}
 
-  /* ── 3 · CASES ── */
-  .cases-track-outer{overflow:hidden;border-radius:var(--r)}
-  .cases-track{display:flex;gap:16px;width:max-content;will-change:transform}
-  .case-slide{flex-shrink:0;width:clamp(180px,28vw,280px);aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--card)}
-  .case-slide img{width:100%;height:100%;object-fit:cover}
-  .cases-arrows{display:flex;gap:10px;margin-top:20px;justify-content:flex-end}
-  .case-arrow{width:48px;height:48px;border-radius:50%;background:var(--card);box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;transition:transform 160ms var(--ease)}
-  .case-arrow:active{transform:scale(.94)}
+  /* ── 3 · CASES (galeria que leva ao site) ── */
+  .galeria{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:clamp(130px,19vw,250px);gap:10px;border-radius:var(--r);transition:transform 190ms var(--ease)}
+  .galeria figure{overflow:hidden;background:var(--card);border-radius:18px;box-shadow:var(--sh)}
+  .galeria img{width:100%;height:100%;object-fit:cover;transition:transform 500ms var(--ease)}
+  .galeria figure:nth-child(1),.galeria figure:nth-child(4),.galeria figure:nth-child(5){grid-row:span 2}
+  .galeria-cta{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;background:var(--card);color:var(--ink);font-weight:600;white-space:nowrap;box-shadow:var(--sh-lg)}
+  @media(min-width:800px){
+    .galeria{grid-template-columns:1.1fr 1fr 1fr 1.1fr}
+    .galeria figure:nth-child(5){grid-row:span 1;grid-column:2 / span 2}
+  }
+  @media(hover:hover) and (pointer:fine){.galeria:hover img{transform:scale(1.04)}}
+  .galeria:active{transform:scale(.99)}
 
   /* ── 4 · CLIENTES ── */
   .clients-rail{overflow:hidden;padding:12px 0}
@@ -117,8 +140,8 @@
   /* ── 5 · PROPOSTA ── */
   #proposta{position:relative;padding-top:var(--gap)}
   .proposta-subtitle-line{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:500;letter-spacing:-.01em;line-height:1.35;text-align:center;color:var(--muted);padding:0 var(--pad)}
-  .proposta-bg-title{font-family:'Merriweather',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(4.4rem,20vw,18rem);line-height:1.15;letter-spacing:-.05em;color:var(--wine);text-align:center;white-space:nowrap;padding-right:.06em;pointer-events:none;user-select:none}
-  .proposta-cards-grid{position:relative;z-index:2;margin:0 auto;margin-top:calc(clamp(4.4rem,20vw,18rem) * -.38);display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:calc(560px + 2 * var(--pad));padding:0 var(--pad)}
+  .proposta-bg-title{font-weight:800;font-size:clamp(4.2rem,19vw,17rem);line-height:1.1;letter-spacing:-.04em;color:var(--wine);text-align:center;white-space:nowrap;padding-right:.06em;pointer-events:none;user-select:none}
+  .proposta-cards-grid{position:relative;z-index:2;margin:0 auto;margin-top:calc(clamp(4.2rem,19vw,17rem) * -.38);display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:calc(560px + 2 * var(--pad));padding:0 var(--pad)}
   @media(min-width:860px){
     .proposta-cards-grid.c2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:calc(940px + 2 * var(--pad))}
   }
@@ -134,8 +157,16 @@
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.proposta-glass-card{background:rgba(255,255,255,.95)}}
   @media(prefers-reduced-transparency:reduce){.proposta-glass-card,.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}}
   @media(hover:hover) and (pointer:fine){.proposta-glass-card:hover{transform:translateY(-4px)}}
-  .proposta-glass-card.recomendado{box-shadow:0 0 0 2px var(--wine),inset 0 1px .5px rgba(255,255,255,.95),var(--sh-lg)}
-  .badge-rec{position:absolute;top:-14px;left:50%;transform:translateX(-50%);min-height:28px;display:flex;align-items:center;font-size:.8rem;font-weight:600;color:#fff;background:var(--wine);padding:0 16px;border-radius:999px;white-space:nowrap}
+  .proposta-glass-card.recomendado{z-index:1;box-shadow:inset 1px 0 .5px rgba(30,30,24,.16),inset -1px 0 .5px rgba(30,30,24,.16),inset 0 1px .5px #fff,inset 0 -1px .5px rgba(255,255,255,.8),inset 0 0 18px rgba(255,255,255,.3),0 0 0 .5px rgba(30,30,24,.1),0 0 38px -4px rgba(253,180,54,.55),0 4px 8px rgba(29,29,31,.08),0 54px 90px -26px rgba(29,29,31,.45)}
+  @media(min-width:860px){.c2 .proposta-glass-card.recomendado{transform:scale(1.035)}}
+  @media(min-width:1020px){.c3 .proposta-glass-card.recomendado{transform:scale(1.05)}}
+  @media(hover:hover) and (pointer:fine){
+    @media(min-width:860px){.c2 .proposta-glass-card.recomendado:hover{transform:translateY(-4px) scale(1.035)}}
+    @media(min-width:1020px){.c3 .proposta-glass-card.recomendado:hover{transform:translateY(-4px) scale(1.05)}}
+  }
+  .badge-rec{position:absolute;top:-16px;left:50%;transform:translateX(-50%);height:32px;display:flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;color:var(--wine-deep);background:var(--gold);padding:0 18px 0 14px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(29,29,31,.4)}
+  .badge-rec::before{content:'';width:15px;height:15px;background:currentColor;-webkit-mask:var(--estrela) center/contain no-repeat;mask:var(--estrela) center/contain no-repeat}
+  :root{--estrela:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.8 5.9 6.3.8-4.6 4.4 1.2 6.3L12 16.9 6.3 20l1.2-6.3L2.9 9.3l6.3-.8z'/%3E%3C/svg%3E")}
   .glass-plan-label{font-size:.875rem;font-weight:500;color:var(--apoio);margin-bottom:4px}
   .glass-plan-name{font-size:clamp(1.6rem,2.6vw,2.1rem);letter-spacing:-.035em;line-height:1.1;margin-bottom:10px;overflow-wrap:anywhere}
   .glass-plan-desc{font-size:.95rem;color:var(--apoio);overflow-wrap:anywhere}
@@ -156,10 +187,11 @@
   .btn-contrato:active{transform:scale(.97)}
 
   .extras-box{position:relative;z-index:2;background:var(--card);box-shadow:var(--sh);border-radius:var(--r);padding:clamp(28px,4vw,40px);margin:20px auto 0;width:calc(100% - 2 * var(--pad));max-width:760px}
+  @media(min-width:860px){.extras-box{margin-top:48px}}
   .extras-title{font-size:1.35rem;margin-bottom:8px}
   .extras-item{padding:16px 0;border-bottom:1px solid var(--line)}
   .extras-item-name{font-weight:600;overflow-wrap:anywhere}
-  .extras-item-name strong{color:var(--wine)}
+  .extras-item-name strong{color:var(--wine);display:inline-block}
   .extras-item-desc{font-size:.9rem;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
   .extras-note{font-size:.8rem;color:var(--muted);margin-top:16px}
 
@@ -185,8 +217,14 @@
   .expirada h1{font-size:clamp(2rem,5vw,3.4rem);max-width:18ch}
 
   /* ── MODAL ── */
-  .modal-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(20,15,13,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px}
-  .modal-overlay.open{display:flex}
+  .modal-overlay{display:flex;position:fixed;inset:0;z-index:500;background:rgba(20,15,13,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity 160ms var(--ease),visibility 0s linear 160ms}
+  .modal-overlay.open{opacity:1;visibility:visible;transition:opacity 240ms var(--ease),visibility 0s}
+  .modal-overlay .modal-box{transform:scale(.96) translateY(8px);transition:transform 160ms var(--ease)}
+  .modal-overlay.open .modal-box{transform:none;transition:transform 260ms var(--ease)}
+  .modal-box:focus{outline:none}
+  .erro-envio{margin-top:16px;padding:14px 16px;border-radius:var(--r-field);background:rgba(76,0,19,.07);color:var(--wine);font-size:.9rem}
+  .erro-envio[hidden]{display:none}
+  .erro-envio a{text-decoration:underline;font-weight:600}
   .modal-box{position:relative;width:100%;max-width:580px;max-height:calc(100svh - 32px);overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-radius:var(--r);box-shadow:var(--sh-lg);padding:clamp(28px,5vw,44px)}
   .modal-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted)}
   .modal-title{font-family:'Merriweather',Georgia,serif;font-style:italic;font-weight:400;font-size:1.6rem;letter-spacing:-.02em;margin:0 40px 8px 0}
@@ -221,8 +259,8 @@
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
 <!-- NAVBAR -->
-<nav class="nav glass" id="navbar" aria-label="Seções da proposta">
-  <a class="marca" href="#inicio"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/brand/wine_sevenlab_logo.webp" width="98" height="26" alt="Sevenlab"></a>
+<nav class="nav glass" id="navbar" data-refract data-bezel="24" data-scale="36" data-blur="3" data-sat="1" aria-label="Seções da proposta">
+  <a class="marca" href="#inicio"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/brand/black_sevenlab_logo.webp" width="98" height="26" alt="Sevenlab"></a>
   <ul class="links">
     <li><a href="#sobre-nos" data-s="sobre-nos">Sobre nós</a></li>
     <li><a href="#cases" data-s="cases">Cases</a></li>
@@ -263,6 +301,10 @@
       <p class="hero-rotulo">Preparada para</p>
       <p class="hero-client">{{NOME_CLIENTE}}</p>
       <p class="hero-meta">{{DATA_RESPONSAVEL}}</p>
+      <p class="prazo" id="prazo" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span><strong id="prazoDias"></strong><span id="prazoData"></span></span>
+      </p>
     </div>
   </div>
 </section>
@@ -270,51 +312,42 @@
 <!-- 2 · SOBRE NÓS -->
 <section id="sobre-nos" class="secao">
   <div class="inner duas">
-    <div class="card reveal">
-      <h2>Olá, somos a <span class="ser">Sevenlab</span></h2>
-      <p>Ajudamos marcas a se posicionarem com clareza, se destacarem no mercado e se conectarem com seu público, unindo <strong>estratégia, criatividade inteligente</strong> e <strong>inteligência de dados</strong> para gerar resultados de verdade.</p>
+    <div class="card">
+      <h2>Olá, somos a <img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/brand/wine_sevenlab_logo.webp" width="300" height="79" alt="Sevenlab" loading="lazy"></h2>
+      <p>Uma agência de marketing estratégico de Cajamar. Ajudamos boas marcas a serem vistas como merecem, pelo público certo.</p>
+      <p class="sobre-grande">Acreditamos que a maioria das empresas não precisa de mais posts. Precisa de direção.</p>
     </div>
-    <div class="card reveal d1">
+    <div class="card">
       <h3>Como fazemos isso?</h3>
-      <p>Adotamos uma abordagem consultiva e estratégica, analisando o momento e os objetivos reais da sua empresa para criar <strong>soluções personalizadas.</strong></p>
-      <div class="quote"><p>Tudo é pensado com base em dados, criatividade e propósito: nada é por acaso.</p></div>
+      <p>Antes de criar, entendemos o seu negócio: sua história, seus diferenciais, suas metas e quem é o seu cliente ideal. Depois analisamos, planejamos e executamos. Você não precisa fazer tudo sozinho.</p>
+      <ul class="pilares">
+        <li><strong>Branding</strong>Como sua marca é percebida.</li>
+        <li><strong>Performance</strong>Resultado que dá para medir.</li>
+        <li><strong>Criatividade Inteligente</strong>Ideias fundamentadas em dados.</li>
+      </ul>
+      <div class="quote"><p>Os dados mostram o caminho. A criatividade encontra o melhor jeito de percorrê-lo.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 3 · CASES -->
 <section id="cases" class="secao">
-  <div class="inner reveal">
+  <div class="inner">
     <div class="cab"><h2>Resultados que <span class="ser">falam por si</span></h2></div>
-    <div class="cases-track-outer" id="casesOuter">
-      <div class="cases-track" id="casesTrack">
-        <div class="case-slide"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(1).webp" width="1080" height="1350" alt="Peça do portfólio da Sevenlab 1" loading="lazy"></div>
-        <div class="case-slide"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(2).webp" width="1080" height="1350" alt="Peça do portfólio da Sevenlab 2" loading="lazy"></div>
-        <div class="case-slide"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(3).webp" width="1080" height="1350" alt="Peça do portfólio da Sevenlab 3" loading="lazy"></div>
-        <div class="case-slide"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(4).webp" width="1080" height="1350" alt="Peça do portfólio da Sevenlab 4" loading="lazy"></div>
-        <div class="case-slide"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(5).webp" width="1080" height="1350" alt="Peça do portfólio da Sevenlab 5" loading="lazy"></div>
-        <div class="case-slide"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(6).webp" width="1080" height="1350" alt="Peça do portfólio da Sevenlab 6" loading="lazy"></div>
-        <div class="case-slide"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(7).webp" width="1080" height="1350" alt="Peça do portfólio da Sevenlab 7" loading="lazy"></div>
-        <!-- repetição para a volta sem corte -->
-        <div class="case-slide" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(1).webp" width="1080" height="1350" alt="" loading="lazy"></div>
-        <div class="case-slide" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(2).webp" width="1080" height="1350" alt="" loading="lazy"></div>
-        <div class="case-slide" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(3).webp" width="1080" height="1350" alt="" loading="lazy"></div>
-        <div class="case-slide" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(4).webp" width="1080" height="1350" alt="" loading="lazy"></div>
-        <div class="case-slide" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(5).webp" width="1080" height="1350" alt="" loading="lazy"></div>
-        <div class="case-slide" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(6).webp" width="1080" height="1350" alt="" loading="lazy"></div>
-        <div class="case-slide" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/7labmkt/sevenlab-assets@main/cases/cases-posts-sevenlab(7).webp" width="1080" height="1350" alt="" loading="lazy"></div>
-      </div>
-    </div>
-    <div class="cases-arrows">
-      <button class="case-arrow" id="casePrev" type="button" aria-label="Peça anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <button class="case-arrow" id="caseNext" type="button" aria-label="Próxima peça"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </div>
+    <a class="galeria" href="https://7labmarketing.com.br/cases/" target="_blank" rel="noopener" aria-label="Veja os cases completos no site da Sevenlab">
+      <figure><img src="https://7labmarketing.com.br/cases/midia/r3-fisio/reels-480.webp" width="480" height="853" alt="R3 Fisio" loading="lazy" onerror="this.parentNode.style.visibility='hidden'"></figure>
+      <figure><img src="https://7labmarketing.com.br/cases/midia/sinis-color/arte-feed-480.webp" width="480" height="600" alt="Sinis Color" loading="lazy" onerror="this.parentNode.style.visibility='hidden'"></figure>
+      <figure><img src="https://7labmarketing.com.br/cases/midia/terracota-decor/arte-feed-480.webp" width="480" height="600" alt="Terracota Decor" loading="lazy" onerror="this.parentNode.style.visibility='hidden'"></figure>
+      <figure><img src="https://7labmarketing.com.br/cases/midia/katia-irovski/reels-480.webp" width="480" height="853" alt="Kátia Irovski" loading="lazy" onerror="this.parentNode.style.visibility='hidden'"></figure>
+      <figure><img src="https://7labmarketing.com.br/cases/midia/sinis-color/loja-480.webp" width="480" height="268" alt="Loja da Sinis Color" loading="lazy" onerror="this.parentNode.style.visibility='hidden'"></figure>
+      <span class="galeria-cta">Veja os cases completos <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
   </div>
 </section>
 
 <!-- 4 · CLIENTES -->
 <section id="clientes" class="secao">
-  <div class="inner reveal">
+  <div class="inner">
     <div class="cab">
       <h2>Alguns de nossos <span class="ser">clientes</span></h2>
       <p class="lede">Mais do que marcas, lidamos com histórias, e aqui estão algumas que confiaram na nossa visão para transformar ideias em resultados reais.</p>
@@ -359,7 +392,7 @@
 <!-- 6 · CONTATO -->
 <section id="contato" class="secao">
   <div class="inner">
-    <div class="cta reveal">
+    <div class="cta">
       <div>
         <h2>Grandes marcas nascem de uma <span class="ser">grande decisão.</span></h2>
         <a href="https://wa.me/5511933566532" target="_blank" rel="noopener" class="cta-faca">Faça a sua</a>
@@ -390,6 +423,117 @@
 </footer>
 
 <script>
+/* LG-REFRACT · refração de borda para vidro (Sevenlab, 25/11/2026)
+   Técnica pública: um mapa de deslocamento (canvas) alimenta um feDisplacementMap dentro de um filtro SVG, aplicado
+   ao backdrop-filter. O miolo do vidro não mexe e só a faixa da borda "dobra" o fundo, como uma lente.
+   Sem aberração cromática. A borda busca sempre pixels de DENTRO do elemento: buscar de fora faz o Chrome
+   espelhar o fundo (ele aparece repetido ou refletido).
+   Escrito do zero a partir da técnica descrita em kube.io ("Liquid Glass in the Browser"); não copia o código do React Bits
+   (licença dele não conferida).
+   Só Chromium renderiza backdrop-filter com url(#filtro). Nos demais, o vidro cai no blur da receita (classe .lg-flat).
+
+   Uso: <div class="glass" data-refract data-bezel="24" data-scale="36">...</div>
+        data-bezel = largura (px) da faixa que refrata; no máximo metade da altura.
+        data-scale = força; o deslocamento máximo é scale/2 px. Até scale = bezel a imagem não dobra.
+        A navbar usa 24/36 (aprovado em 25/11/2026): dobra bem fina no limite da borda, como no vidro da Apple.
+        LGRefract.init()  (roda sozinho no DOMContentLoaded)
+   Cada elemento recebe um filtro do tamanho dele; refaz ao redimensionar. */
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var isChromium = !!window.chrome && !/Firefox|Edg\//.test(navigator.userAgent) || (!!window.chrome && /Edg\//.test(navigator.userAgent));
+  var defs = null, uid = 0, items = [];
+  // ?glass=1 na URL ignora "reduzir transparência" do sistema (só para testar no laboratório)
+  var force = /[?&]glass=1/.test(location.search);
+  if (force) document.documentElement.setAttribute('data-force-glass', '');
+
+  function getDefs() {
+    if (defs) return defs;
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
+    svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+    defs = document.createElementNS(NS, 'defs');
+    svg.appendChild(defs); document.body.appendChild(svg);
+    return defs;
+  }
+
+  // mapa: R = deslocamento em x, G = deslocamento em y (128 = neutro).
+  // Vetor aponta para dentro; máximo na borda e zero (com curva suave) no fim da faixa.
+  function makeMap(w, h, r, bezel) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var ctx = c.getContext('2d'), img = ctx.createImageData(w, h), d = img.data;
+    var hw = w / 2, hh = h / 2, half = Math.min(hw, hh);
+    var rr = Math.min(r, half), rn = Math.min(Math.max(rr, bezel), half); // rn: raio usado só na direção, sem quina nas diagonais
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        var dx = x + .5 - hw, dy = y + .5 - hh, ax = Math.abs(dx), ay = Math.abs(dy);
+        var qx = ax - (hw - rr), qy = ay - (hh - rr), ox = Math.max(qx, 0), oy = Math.max(qy, 0);
+        var depth = rr - Math.sqrt(ox * ox + oy * oy) - Math.min(Math.max(qx, qy), 0); // positivo dentro
+        var vx = 0, vy = 0;
+        if (depth >= 0 && depth < bezel) {
+          var m = Math.pow(1 - depth / bezel, 2);
+          var ex = ax - (hw - rn), ey = ay - (hh - rn), nx = 0, ny = 0;
+          if (ex > 0 && ey > 0) { var l = Math.sqrt(ex * ex + ey * ey); nx = ex / l; ny = ey / l; }
+          else if (ex > ey) nx = 1; else ny = 1;
+          vx = -(dx < 0 ? -1 : 1) * nx * m; vy = -(dy < 0 ? -1 : 1) * ny * m;
+        }
+        var i = (y * w + x) * 4;
+        d[i] = Math.round(128 + 127 * vx); d[i + 1] = Math.round(128 + 127 * vy); d[i + 2] = 128; d[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c.toDataURL('image/png');
+  }
+
+  function build(el) {
+    var cs = getComputedStyle(el), w = el.offsetWidth, h = el.offsetHeight;
+    if (!w || !h) return;
+    var radius = parseFloat(cs.borderTopLeftRadius) || Math.min(w, h) / 2;
+    var bezel = Math.min(parseFloat(el.dataset.bezel || 20), Math.min(w, h) / 2), scale = parseFloat(el.dataset.scale || 20);
+    var blur = el.dataset.blur != null ? el.dataset.blur : '3', sat = el.dataset.sat || '1.5', br = el.dataset.bright || '1.04';
+    var id = el._lgId || (el._lgId = 'lgr' + (++uid));
+    var old = document.getElementById(id); if (old) old.remove();
+    var f = document.createElementNS(NS, 'filter');
+    f.setAttribute('id', id); f.setAttribute('filterUnits', 'userSpaceOnUse');
+    f.setAttribute('x', '0'); f.setAttribute('y', '0'); f.setAttribute('width', w); f.setAttribute('height', h);
+    f.setAttribute('color-interpolation-filters', 'sRGB');
+    var url = makeMap(w, h, radius, bezel);
+    var fe = document.createElementNS(NS, 'feImage');
+    fe.setAttribute('href', url); fe.setAttributeNS('http://www.w3.org/1999/xlink', 'href', url);
+    fe.setAttribute('x', '0'); fe.setAttribute('y', '0'); fe.setAttribute('width', w); fe.setAttribute('height', h);
+    fe.setAttribute('preserveAspectRatio', 'none'); fe.setAttribute('result', 'map');
+    f.appendChild(fe);
+    var dm = document.createElementNS(NS, 'feDisplacementMap');
+    dm.setAttribute('in', 'SourceGraphic'); dm.setAttribute('in2', 'map'); dm.setAttribute('scale', scale);
+    dm.setAttribute('xChannelSelector', 'R'); dm.setAttribute('yChannelSelector', 'G');
+    f.appendChild(dm);
+    getDefs().appendChild(f);
+    var v = 'url(#' + id + ') blur(' + blur + 'px) saturate(' + sat + ') brightness(' + br + ')';
+    el.style.webkitBackdropFilter = v; el.style.backdropFilter = v;
+  }
+
+  function flat(el) { el.classList.add('lg-flat'); el.style.backdropFilter = ''; el.style.webkitBackdropFilter = ''; }
+
+  var ro = null;
+  function init() {
+    var els = Array.prototype.slice.call(document.querySelectorAll('[data-refract]'));
+    els.forEach(function (el) {
+      if (!isChromium || (!force && window.matchMedia('(prefers-reduced-transparency: reduce)').matches)) { flat(el); return; }
+      if (items.indexOf(el) === -1) items.push(el);
+      build(el);
+    });
+    if (isChromium && 'ResizeObserver' in window && !ro) {
+      var t = 0;
+      ro = new ResizeObserver(function () { clearTimeout(t); t = setTimeout(function () { items.forEach(build); }, 120); });
+      items.forEach(function (el) { ro.observe(el); });
+    }
+  }
+  window.LGRefract = { init: init, isChromium: isChromium };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+<script>
 document.addEventListener('DOMContentLoaded', function() {
   /* ── Verificação de validade da proposta ── */
   const LIMITE_DIAS = 10;
@@ -397,6 +541,13 @@ document.addEventListener('DOMContentLoaded', function() {
   if (metaEnvio && metaEnvio.content) {
     const dataEnvio = new Date(metaEnvio.content + 'T00:00:00');
     const diffDias = Math.floor((new Date() - dataEnvio) / 86400000);
+    const restam = LIMITE_DIAS - Math.max(diffDias, 0);
+    if (restam > 0) {
+      const ate = new Date(dataEnvio); ate.setDate(ate.getDate() + LIMITE_DIAS - 1); // último dia em que a página abre
+      document.getElementById('prazoDias').textContent = restam === 1 ? 'Hoje é o último dia para decidir' : 'Faltam ' + restam + ' dias para decidir';
+      document.getElementById('prazoData').textContent = 'Proposta válida até ' + ate.toLocaleDateString('pt-BR');
+      document.getElementById('prazo').hidden = false;
+    }
     if (diffDias >= LIMITE_DIAS) {
       document.body.innerHTML = `
         <main class="expirada">
@@ -409,7 +560,9 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  const parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* vidro líquido: mesma refração da receita, com o desfoque mais alto destes cartões */
+  document.querySelectorAll('.proposta-glass-card').forEach(c => Object.assign(c.dataset, {refract:'', bezel:'26', scale:'40', blur:'16', sat:'1.4', bright:'1.03'}));
+  window.LGRefract && LGRefract.init();
 
   /* seção atual no menu */
   const navAs = document.querySelectorAll('.links a[data-s]');
@@ -450,37 +603,23 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  /* carrossel: anda sozinho só quando está na tela; setas avançam uma peça */
-  const outer = document.getElementById('casesOuter');
-  const track = document.getElementById('casesTrack');
-  let x = 0, pausado = false, naTela = false, passo = 0, raf = 0;
-  const medir = () => { passo = track.querySelector('.case-slide').offsetWidth + 16; };
-  const andar = dx => { const volta = passo * 7; x = ((x + dx) % volta + volta) % volta; track.style.transform = 'translate3d(' + -x + 'px,0,0)'; };
-  const quadro = () => { if (!pausado) andar(0.5); raf = naTela ? requestAnimationFrame(quadro) : 0; };
-  medir();
-  window.addEventListener('resize', medir);
-  if (!parado) new IntersectionObserver(entries => {
-    naTela = entries[0].isIntersecting;
-    if (naTela && !raf) raf = requestAnimationFrame(quadro);
-  }).observe(outer);
-  document.getElementById('caseNext').addEventListener('click', () => andar(passo));
-  document.getElementById('casePrev').addEventListener('click', () => andar(-passo));
-  outer.addEventListener('pointerenter', () => pausado = true);
-  outer.addEventListener('pointerleave', () => pausado = false);
-
   /* envio dos dados para o contrato */
   document.getElementById('formContrato').addEventListener('submit', async function(e) {
     e.preventDefault();
-    const btn = document.getElementById('btnSubmit');
-    btn.disabled = true; btn.textContent = 'Enviando...';
+    const btn = document.getElementById('btnSubmit'), erro = document.getElementById('erroEnvio');
+    btn.disabled = true; btn.textContent = 'Enviando...'; erro.hidden = true;
     try {
-      await fetch('https://formspree.io/f/mzdqvwpl', {
+      const r = await fetch('https://formspree.io/f/mzdqvwpl', {
         method: 'POST',
         body: new FormData(this),
         headers: { 'Accept': 'application/json' }
       });
-    } catch(err) {}
-    window.location.href = 'https://proposta.7labmarketing.com.br/obrigado/';
+      if (!r.ok) throw new Error('envio recusado');
+      window.location.href = 'https://proposta.7labmarketing.com.br/obrigado/';
+    } catch (err) {
+      erro.hidden = false; erro.scrollIntoView({block: 'nearest'});
+      btn.disabled = false; btn.textContent = 'Tentar de novo';
+    }
   });
 
 }); // DOMContentLoaded
@@ -501,7 +640,7 @@ function abrirModal(btn) {
   document.getElementById('modalOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
   voltarFoco = btn;
-  document.getElementById('cnpj').focus();
+  const caixa = document.querySelector('.modal-box'); caixa.scrollTop = 0; caixa.focus(); // sem abrir o teclado antes de a pessoa ler
 }
 function fecharModal() {
   const m = document.getElementById('modalOverlay');
@@ -548,12 +687,12 @@ function buscarCNPJ(val) {
 
 <!-- JANELA DO CONTRATO -->
 <div class="modal-overlay" id="modalOverlay" onclick="fecharModalFora(event)">
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitulo" tabindex="-1">
     <button class="modal-close" type="button" onclick="fecharModal()" aria-label="Fechar">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <h2 class="modal-title" id="modalTitulo">Vamos formalizar.</h2>
-    <p class="modal-sub">Preencha os dados abaixo para darmos início ao contrato. Leva menos de 2 minutos.</p>
+    <h2 class="modal-title" id="modalTitulo">Vamos ao próximo passo.</h2>
+    <p class="modal-sub">Preencha os dados abaixo. Enviar ainda não é assinar: você recebe o contrato para ler com calma, e a gente explica tudo antes, sem letras miúdas.</p>
 
     <form id="formContrato" method="POST">
       <input type="hidden" name="Plano"  id="h_plano">
@@ -563,7 +702,7 @@ function buscarCNPJ(val) {
       <p class="modal-section">1. Dados da empresa / cliente</p>
       <div class="form-group">
         <label class="form-label" for="cnpj">CNPJ ou CPF</label>
-        <input class="form-input" type="text" name="CNPJ/CPF" id="cnpj" placeholder="00.000.000/0000-00 ou 000.000.000-00" oninput="buscarCNPJ(this.value)" required>
+        <input class="form-input" type="text" name="CNPJ/CPF" id="cnpj" placeholder="00.000.000/0000-00" oninput="buscarCNPJ(this.value)" required>
       </div>
       <div class="form-group">
         <label class="form-label" for="razaoSocial">Razão social</label>
@@ -623,6 +762,7 @@ function buscarCNPJ(val) {
       <label class="aceite"><input type="checkbox" name="Aceite da Política de Privacidade" value="sim" required>
         <span>Li e aceito a <a href="https://dados.7labmarketing.com.br/politics" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
 
+      <p class="erro-envio" id="erroEnvio" role="alert" hidden>Não conseguimos enviar agora. Seus dados continuam preenchidos: tente de novo ou <a href="https://wa.me/5511933566532" target="_blank" rel="noopener">fale com a gente no WhatsApp</a>.</p>
       <button class="btn-submit" type="submit" id="btnSubmit">Enviar dados</button>
     </form>
   </div>
