@@ -264,12 +264,12 @@
   .cta .ser{color:var(--gold)}
   .cta-faca{display:inline-flex;align-items:center;min-height:52px;margin-top:28px;padding:0 28px;border-radius:999px;background:#fff;color:var(--wine-deep);font-weight:600;transition:transform 160ms var(--ease)}
   .cta-faca:active{transform:scale(.97)}
-  .contatos{display:flex;flex-direction:column;gap:10px}
-  .btn-contact{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:68px;padding:12px 24px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(245,245,247,.4);color:#F5F5F7;text-align:left;transition:transform 160ms var(--ease)}
+  .contatos{display:flex;flex-direction:column;gap:10px;container-type:inline-size}
+  .btn-contact{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:68px;padding:12px 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(245,245,247,.4);color:#F5F5F7;text-align:left;transition:transform 160ms var(--ease)}
   .btn-contact:active{transform:scale(.98)}
   .btn-contact :focus-visible,.cta a:focus-visible,.cta button:focus-visible{outline-color:#fff}
   .btn-contact-lbl{display:block;font-size:.8rem;color:rgba(245,245,247,.78)}
-  .btn-contact-val{display:block;font-weight:600;font-size:clamp(.85rem,3.6vw,1rem);overflow-wrap:anywhere}
+  .btn-contact-val{display:block;font-weight:600;font-size:clamp(.75rem,calc((100cqi - 68px) / 15.6),1rem);overflow-wrap:anywhere}
   .btn-contact svg{flex-shrink:0}
   @media(min-width:900px){.cta{grid-template-columns:1.1fr 1fr;align-items:center}}
   .rodape{text-align:center;font-size:.8rem;color:var(--muted);padding:32px var(--pad) 40px}
@@ -492,7 +492,7 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <a href="mailto:contato@7labmarketing.com.br" class="btn-contact">
-          <span><span class="btn-contact-lbl">E-mail</span><span class="btn-contact-val">contato@7labmarketing.com.br</span></span>
+          <span><span class="btn-contact-lbl">E-mail</span><span class="btn-contact-val">contato<wbr>@7labmarketing.com.br</span></span>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <button class="btn-contact" id="btnPix" type="button">
