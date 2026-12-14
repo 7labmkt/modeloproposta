@@ -113,9 +113,10 @@
   /* ── 2 · SOBRE ── */
   .duas{display:grid;gap:16px}
   .duas p{color:var(--apoio)}
-  .duas h2{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.28em;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:400;margin-bottom:18px}
+  .duas>.card:first-child{container-type:inline-size}
+  .duas h2{display:flex;align-items:baseline;column-gap:.28em;white-space:nowrap;font-size:min(clamp(1.6rem,3vw,2.2rem),calc(100cqi / 10.7));font-weight:400;margin-bottom:18px}
   .duas h2 .ola{font-size:1.3em;letter-spacing:-.04em}
-  .duas h2 img{width:auto;height:.95em;transform:translateY(.265em)}
+  .duas h2 img{width:auto;height:1.1em;transform:translateY(.306em)}
   .duas h3{margin-bottom:14px;color:var(--ink)}
   .citacao{max-width:34ch;margin:clamp(36px,5vw,64px) auto 0;text-align:center;text-wrap:balance;font-family:'Merriweather',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(1.1rem,1.8vw,1.35rem);line-height:1.6;color:var(--ink)}
   .pilares{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:22px}
@@ -221,7 +222,10 @@
 
   /* ── PRÓXIMOS PASSOS ── */
   .passos{list-style:none;display:flex;flex-direction:column;gap:10px}
-  .passos>li{padding:6px 22px}
+  .passos>li{position:relative;padding:6px 22px}
+  .passo svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--wine);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .passo button .n{display:none}
+  .capa{display:none}
   .passo h3{font-size:1.15rem}
   .passo button{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;text-align:left;font:inherit;letter-spacing:inherit}
   .passo .n{font-size:1.15rem;font-weight:600;letter-spacing:-.03em;color:var(--wine);font-variant-numeric:tabular-nums}
@@ -236,7 +240,16 @@
     .passos{flex-direction:row;height:340px;gap:12px}
     .passo-corpo ul{columns:2}
     .passos>li{flex:1 1 0;min-width:0;overflow:hidden;padding:26px 24px;transition:flex-grow .5s var(--ease)}
-    .passo button{flex-direction:column;align-items:flex-start;gap:6px;min-height:0}
+    .passo button{flex-direction:column;align-items:flex-start;gap:6px;min-height:0;opacity:0;transition:opacity 150ms ease-out}
+    .passo button .n{display:block}
+    .passo-icone{display:none}
+    .passo.on button,.passo button:focus-visible{opacity:1}
+    .passo.on button{transition:opacity 300ms var(--ease) 120ms}
+    /* capa: some quando o cartão abre */
+    .capa{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:26px 24px;border-radius:inherit;corner-shape:inherit;pointer-events:none;transition:opacity 300ms var(--ease),transform 400ms var(--ease)}
+    .passo .capa svg{width:88px;height:88px;stroke-width:1;align-self:center}
+    .capa-nome{font-size:1.25rem;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+    .passo.on .capa{opacity:0;transform:scale(1.08)}
     .passo .n{font-size:1.6rem}
     .passo h3{font-size:1.25rem}
     .passo-corpo{display:block;padding:14px 0 0;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity 150ms ease-out,transform 150ms ease-out,visibility 0s linear 150ms}
@@ -448,15 +461,19 @@
       <p class="lede">Ao fechar, você não fica no escuro. Cada etapa tem começo, meio e fim.</p>
     </div>
     <ol class="passos">
-      <li class="card passo"><h3><button type="button" aria-expanded="false" aria-controls="passo-1"><span class="n">01</span><span>Welcomekit</span></button></h3>
+      <li class="card passo"><h3><button type="button" aria-expanded="false" aria-controls="passo-1"><span class="passo-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10 3 6 3.5 7 6c.5 1 3 1 5 1zm0 0c2-4 6-3.5 5-1-.5 1-3 1-5 1z"/></svg></span><span class="n">01</span><span>Welcomekit</span></button></h3>
         <div class="passo-corpo" id="passo-1">
           <p>Seu acesso ao Portal do Cliente:</p>
           <ul><li>relatório mensal</li><li>solicitações</li><li>calendário editorial</li><li>pendências e pagamentos</li><li>próximos passos</li><li>brinde exclusivo*</li></ul>
           <p class="passo-nota">*Brinde somente nos planos Visibilidade, Posicionamento, Expansão e Referência. Algumas funções do portal ainda estão em desenvolvimento.</p>
-        </div></li>
-      <li class="card passo"><h3><button type="button" aria-expanded="false" aria-controls="passo-2"><span class="n">02</span><span>Imersão</span></button></h3><div class="passo-corpo" id="passo-2"><p>Mergulhamos na sua marca: tom de voz, diferenciais, metas e concorrência.</p></div></li>
-      <li class="card passo"><h3><button type="button" aria-expanded="false" aria-controls="passo-3"><span class="n">03</span><span>Persona</span></button></h3><div class="passo-corpo" id="passo-3"><p>Definimos o seu cliente ideal e as mensagens para falar com quem importa.</p></div></li>
-      <li class="card passo"><h3><button type="button" aria-expanded="false" aria-controls="passo-4"><span class="n">04</span><span>Setup</span></button></h3><div class="passo-corpo" id="passo-4"><p>Acessos, painéis e configurações iniciais. Daqui em diante, a execução é contínua.</p></div></li>
+        </div>
+        <div class="capa" aria-hidden="true"><span class="n">01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10 3 6 3.5 7 6c.5 1 3 1 5 1zm0 0c2-4 6-3.5 5-1-.5 1-3 1-5 1z"/></svg><p class="capa-nome">Welcomekit</p></div></li>
+      <li class="card passo"><h3><button type="button" aria-expanded="false" aria-controls="passo-2"><span class="passo-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11a3 3 0 0 1 3-3"/></svg></span><span class="n">02</span><span>Imersão</span></button></h3><div class="passo-corpo" id="passo-2"><p>Mergulhamos na sua marca: tom de voz, diferenciais, metas e concorrência.</p></div>
+        <div class="capa" aria-hidden="true"><span class="n">02</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11a3 3 0 0 1 3-3"/></svg><p class="capa-nome">Imersão</p></div></li>
+      <li class="card passo"><h3><button type="button" aria-expanded="false" aria-controls="passo-3"><span class="passo-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="n">03</span><span>Persona</span></button></h3><div class="passo-corpo" id="passo-3"><p>Definimos o seu cliente ideal e as mensagens para falar com quem importa.</p></div>
+        <div class="capa" aria-hidden="true"><span class="n">03</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><p class="capa-nome">Persona</p></div></li>
+      <li class="card passo"><h3><button type="button" aria-expanded="false" aria-controls="passo-4"><span class="passo-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><span class="n">04</span><span>Setup</span></button></h3><div class="passo-corpo" id="passo-4"><p>Acessos, painéis e configurações iniciais. Daqui em diante, a execução é contínua.</p></div>
+        <div class="capa" aria-hidden="true"><span class="n">04</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><p class="capa-nome">Setup</p></div></li>
     </ol>
   </div>
 </section>
@@ -668,8 +685,9 @@ document.addEventListener('DOMContentLoaded', function() {
     itens.forEach(p => {
       p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') abrir(p); });
       p.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') abrir(null); });
-      p.querySelector('button').addEventListener('click', () => abrir(p.classList.contains('on') && !matchMedia('(hover:hover)').matches ? null : p));
-      p.querySelector('button').addEventListener('focus', () => abrir(p));
+      const alvoClique = p.classList.contains('passo') ? p : p.querySelector('button');
+      alvoClique.addEventListener('click', () => abrir(p.classList.contains('on') && !matchMedia('(hover:hover)').matches ? null : p));
+      p.querySelector('button').addEventListener('focus', e => { if (e.target.matches(':focus-visible')) abrir(p); });
     });
   });
 
